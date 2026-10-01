@@ -12,9 +12,12 @@
     {
       "files": "*.astro",
       "options": {
-        "parser": "astro",
-        "printWidth": 95
+        "parser": "astro"
       }
+    },
+    {
+      "files": ["*.astro", "*.tsx"],
+      "options": { "printWidth": 90 }
     }
   ]
 }
