@@ -1,0 +1,42 @@
+---
+import { Button } from "@/components/ui/button"
+import Section from "../shared/Section.astro"
+
+const steps = [
+  {
+    title: "Arrive",
+    desc: "We start by talking about what brought you. Share as much or as little as you want. You never have to tell your whole story.",
+  },
+  {
+    title: "Go deeper",
+    desc: "I guide you to notice what's happening in your body and inner world, with curiosity instead of pressure.",
+  },
+  {
+    title: "Make sense",
+    desc: "We meet the parts of you that are struggling: the anxious part, the protective part, the part that's hurting. We listen to each one, and nothing moves faster than you're ready for.",
+  },
+  {
+    title: "Integrate",
+    desc: "Each session ends with time to settle, and you take something practical into your week.",
+  },
+]
+---
+
+<Section>
+  <h2 class="font-heading text-xl font-bold">What a session is like</h2>
+  <div>
+    {
+      steps.map((step) => (
+        <div>
+          <h3 class="font-bold">{step.title}</h3>
+          <p>{step.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="border bg-chart-1/20 p-4">
+    This is gentle work. You stay in control, you can pause or stop at any moment, and you don't
+    need to relive painful memories for it to work.
+  </p>
+  <Button size={"lg"} className="">Book a Free Call</Button>
+</Section>

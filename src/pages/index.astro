@@ -1,9 +1,19 @@
 ---
 import Layout from "@/layouts/main.astro"
-import Navbar from "../components/Navbar.astro"
+import Hero from "../components/home/Hero.astro"
+import Recognition from "../components/home/Recognition.astro"
+import SessionSteps from "../components/home/SessionSteps.astro"
+import ApproachTeaser from "../components/home/ApproachTeaser.astro"
+import AboutTeaser from "../components/home/AboutTeaser.astro"
+import Testimonials from "../components/home/Testimonials.astro"
 import { Button } from "@/components/ui/button"
 ---
 
-<Layout>
-  <Navbar />
+<Layout pageTitle="Andre Frank | Hakomi & IFS Sessions">
+  <Hero />
+  <Recognition />
+  <SessionSteps />
+  <ApproachTeaser />
+  <AboutTeaser />
+  <Testimonials />
 </Layout>

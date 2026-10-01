@@ -1,0 +1,31 @@
+---
+import Section from "../shared/Section.astro"
+
+const points = [
+  {
+    desc: "You've done years of talk therapy. You can explain your patterns perfectly, and they still run you.",
+  },
+  {
+    desc: "The anxiety lives in your chest and your shoulders, not in your reasoning.",
+  },
+  {
+    desc: "Something from childhood is still driving, and you can't find the wheel.",
+  },
+  {
+    desc: "You're exhausted from holding it all together.",
+  },
+  {
+    desc: "You feel disconnected from yourself and can't say when that started.",
+  },
+  {
+    desc: "You don't need to have it figured out to begin. All are welcome here.",
+  },
+]
+---
+
+<Section className="bg-chart-1/40">
+  <h2 class="font-heading text-xl font-bold">Sounds Familiar?</h2>
+  <div class="flex flex-col gap-2">
+    {points.map((point) => <p>- {point.desc}</p>)}
+  </div>
+</Section>

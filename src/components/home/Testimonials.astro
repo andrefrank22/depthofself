@@ -1,0 +1,37 @@
+---
+import Section from "../shared/Section.astro"
+
+const testimonials = [
+  {
+    quote:
+      "I could finally feel what I'd been explaining for years. It was the first time something shifted.",
+    author: "M., 34",
+  },
+  {
+    quote: "I never felt pushed. I set the pace, and that's why I trusted it.",
+    author: "L., 41",
+  },
+  {
+    quote: "I came for the anxiety and left understanding where it came from.",
+    author: "S., 29",
+  },
+]
+---
+
+<Section className="bg-chart-1/40">
+  <h2 class="font-heading text-xl font-bold">What people say</h2>
+  <!-- {testimonials.map((testimonial) => <p>{testimonial.quote}</p>)} -->
+  <div class="space-y-4">
+    {
+      // USE A SHADCN COMPONENT INSTEAD
+      testimonials.map(({ quote, author }) => (
+        <figure>
+          <blockquote>
+            <p>“{quote}”</p>
+          </blockquote>
+          <figcaption>— {author}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</Section>

@@ -1,0 +1,9 @@
+---
+const { className } = Astro.props
+---
+
+<section class=`py-20 ${className}`>
+  <div class="wrapper flex flex-col items-start gap-4">
+    <slot />
+  </div>
+</section>
