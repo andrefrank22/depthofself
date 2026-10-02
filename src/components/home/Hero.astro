@@ -1,60 +1,54 @@
 ---
 import { Button } from "@/components/ui/button"
+import { LineDotLeftHorizontal } from "lucide-react"
 import { Image } from "astro:assets"
-import heroImg from "../../assets/hero.webp"
-import heroImg2 from "../../assets/hero2.webp"
+import baseHero from "@/assets/base-hero.webp"
+import baseHero2 from "@/assets/base-hero-2.webp"
 ---
 
 <header class="">
-  <div class="wrapper flex items-center justify-between gap-8 pt-15 pb-15">
-    <div class="flex flex-col items-start gap-4">
-      <div class="flex items-center gap-2 text-xs uppercase">
-        <div class="h-[1.0px] w-10 bg-chart-2/60"></div>
-        <p class="tracking-wider whitespace-nowrap text-chart-2 [word-spacing:0.1em]">
-          Barcelona • Online • In Person
+  <div class="wrapper flex items-center justify-between gap-8 py-15">
+    <div class="flex flex-col items-start gap-6">
+      <div class="-mb-2 flex items-center gap-2 text-xs text-muted-foreground uppercase">
+        <LineDotLeftHorizontal strokeWidth={1} />
+        <p class="tracking-wider whitespace-nowrap [word-spacing:0.1em]">
+          Barcelona • Online + In Person
         </p>
       </div>
       <div class="flex flex-col gap-4">
         <h1 class="font-heading text-7xl font-bold">
-          You don't need <br /> to be fixed
+          You don't need <br /> to be <span
+            class="bg-[linear-gradient(to_top,#c4a787,#c4a78740)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1"
+          >
+            fixed
+          </span>.
         </h1>
-        <h2 class="font-heading text-6xl italic">You need to be met</h2>
+        <h2 class="font-heading text-6xl italic">You need to be met.</h2>
       </div>
-      <p>
-        Somatic depth work for people carrying anxiety, burnout, or patterns that won't shift,
-        no matter how well they understand them. In person in Barcelona, or online, in English.
+      <p class="text-lg">
+        Somatic depth work for people carrying anxiety, burnout, or patterns that won't
+        shift, no matter how well they understand them.
       </p>
-      <div class="mt-2 flex flex-col items-start gap-4">
-        <Button size={"lg"} className="">Book a Free Call</Button>
-        <!-- <p class="text-xs text-muted-foreground"> -->
-        <!--   - 30 minutes. <br /> - No obligation. <br /> - Just a conversation. -->
-        <!-- </p> -->
-        <p class="text-xs text-chart-2">30 min · No obligation · Just a conversation</p>
-      </div>
+      <Button size={"lg"} className="">Book a Free Call</Button>
+      <!-- <p class="text-xs text-muted-foreground"> -->
+      <!--   30 min · No obligation · Just a conversation -->
+      <!-- </p> -->
     </div>
 
     <div class="relative flex">
       <div class="pr-7 pl-12">
         <div class="z-2 h-135 w-105">
-          <Image src={heroImg} alt="" class="h-full w-full object-cover" />
+          <Image src={baseHero} alt="" class="h-full w-full object-cover" />
         </div>
-        <div class="absolute bottom-10 -left-0 -z-1 h-60 w-15 overflow-hidden bg-black/70">
+        <div class="absolute bottom-10 -left-0 -z-1 h-60 w-15 overflow-hidden">
           <Image
-            src={heroImg2}
+            src={baseHero2}
             alt=""
             class="object-right-center h-full w-full object-cover saturate-70"
           />
         </div>
-        <div class="absolute top-10 -right-0 -z-1 h-70 w-70 bg-sidebar-ring"></div>
+        <div class="absolute top-10 -right-0 -z-1 h-70 w-10 bg-sidebar-ring"></div>
       </div>
-      <!-- <div -->
-      <!--   class="absolute -right-35 bottom-40 z-90 flex -rotate-90 items-center gap-2 text-xs text-muted-foreground uppercase" -->
-      <!-- > -->
-      <!--   <div class="h-[1.0px] w-15 bg-black/30"></div> -->
-      <!--   <p class="tracking-wider whitespace-nowrap [word-spacing:0.1em]"> -->
-      <!--     Somatic Depth Work -->
-      <!--   </p> -->
-      <!-- </div> -->
     </div>
   </div>
 </header>

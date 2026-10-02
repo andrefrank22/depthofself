@@ -1,28 +1,44 @@
 ---
+import { buttonVariants } from "@/components/ui/button"
 import { Image } from "astro:assets"
-import LogoImg from "../../assets/logo-bg.png"
+import Logo from "@/assets/logo-bg.png"
 ---
 
 <footer class="border-t">
-  <div class="wrapper flex justify-between gap-8 py-8">
-    <Image src={LogoImg} alt="" class="w-90" />
+  <div class="wrapper flex items-center justify-between gap-8 py-8">
+    <a href="/">
+      <Image src={Logo} alt="" class="h-28 w-95" />
+    </a>
     <div class="flex gap-12">
-      <div class="flex flex-col">
+      <div class="flex flex-col items-start gap-4">
         <h3 class="pb-2 font-bold">Links</h3>
-        <a>Approach</a>
-        <a>About</a>
-        <a>Contact</a>
+        <a href="/approach" class=`${buttonVariants({ variant: "link", size: "none" })}`
+          >Approach</a
+        >
+        <a href="/about" class=`${buttonVariants({ variant: "link", size: "none" })}`
+          >About</a
+        >
+        <a href="/contact" class=`${buttonVariants({variant: "link", size: "none"})}`
+          >Contact</a
+        >
       </div>
-      <div class="flex flex-col">
+      <div class="flex flex-col items-start gap-4">
         <h3 class="pb-2 font-bold">Follow</h3>
-        <a>Instagram</a>
-        <a>LinkedIn</a>
-        <a>X</a>
+        <a href="#" class=`${buttonVariants({variant: "link", size: "none"})}`
+          >Instagram</a
+        >
+        <a href="#" class=`${buttonVariants({variant: "link", size: "none"})}`>LinkedIn</a
+        >
+        <a href="#" class=`${buttonVariants({variant: "link", size: "none"})}`>X</a>
       </div>
-      <div class="flex flex-col">
+      <div class="flex flex-col items-start gap-4">
         <h3 class="pb-2 font-bold">Legal</h3>
-        <a>Privacy Policy</a>
-        <a>Terms of Service</a>
+        <a href="#" class=`${buttonVariants({variant: "link", size: "none"})}`
+          >Privacy Policy</a
+        >
+        <a href="#" class=`${buttonVariants({variant: "link", size: "none"})}`
+          >Terms of Service</a
+        >
       </div>
     </div>
   </div>

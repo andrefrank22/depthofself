@@ -1,28 +1,21 @@
 ---
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { Image } from "astro:assets"
-import logo from "../../assets/logo-bg.png"
+import Logo from "@/assets/logo-bg.png"
 ---
 
 <nav class="sticky top-0 z-99 py-4 shadow-sm backdrop-blur-lg">
   <div class="relative wrapper flex items-center justify-end">
-    <Image src={logo} alt="" class="absolute left-0 w-60" />
-    <!-- <p class="text-xl font-bold"> -->
-    <!--   DEPTH <span class="font-normal">OF</span> SELF -->
-    <!-- </p> -->
+    <a href="/" class="absolute left-0">
+      <Image src={Logo} alt="" class="w-60" />
+    </a>
     <div>
-      <Button variant={"link"}>
-        <a href="/approach">Approach</a>
-      </Button>
-      <Button variant={"link"}>
-        <a href="/about">About</a>
-      </Button>
-      <Button variant={"link"}>
-        <a href="/approach">Contact</a>
-      </Button>
-      <Button size={"lg"} className="ml-3">
-        <a href="/approach">Book a Free Call</a>
-      </Button>
+      <a href="/approach" class={buttonVariants({ variant: "link" })}>Approach</a>
+      <a href="/about" class={buttonVariants({ variant: "link" })}>About</a>
+      <a href="/contact" class={buttonVariants({ variant: "link" })}>Contact</a>
+      <a href="#" class=`${buttonVariants({ variant: "default", size: "lg" })} ml-2`>
+        Book a Free Call
+      </a>
     </div>
   </div>
 </nav>
