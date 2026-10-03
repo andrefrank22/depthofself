@@ -2,18 +2,18 @@
 import { buttonVariants } from "@/components/ui/button"
 import { Image } from "astro:assets"
 import Logo from "@/assets/logo-bg.png"
+import { mainLinks } from "@/data/links"
+import NavLink from "@/components/shared/NavLink.astro"
 ---
 
-<nav class="sticky top-0 z-99 py-4 shadow-sm backdrop-blur-lg">
+<nav class="sticky top-0 z-99 bg-accent/35 py-4 shadow-sm backdrop-blur-md">
   <div class="relative wrapper flex items-center justify-end">
     <a href="/" class="absolute left-0">
       <Image src={Logo} alt="" class="w-60" />
     </a>
-    <div>
-      <a href="/approach" class={buttonVariants({ variant: "link" })}>Approach</a>
-      <a href="/about" class={buttonVariants({ variant: "link" })}>About</a>
-      <a href="/contact" class={buttonVariants({ variant: "link" })}>Contact</a>
-      <a href="#" class=`${buttonVariants({ variant: "default", size: "lg" })} ml-2`>
+    <div class="flex items-center gap-6">
+      {mainLinks.map((item) => <NavLink href={item.href}>{item.name}</NavLink>)}
+      <a href="#" class={buttonVariants({ variant: "default", size: "lg" })}>
         Book a Free Call
       </a>
     </div>

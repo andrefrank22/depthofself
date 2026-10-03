@@ -1,0 +1,16 @@
+---
+import { PlusIcon } from "lucide-react"
+const { href } = Astro.props
+---
+
+<a href={href} class="group mt-4 flex items-center gap-1.5 text-lg font-medium">
+  <span class="mb-[2.5px] block">
+    <slot />
+    <span
+      class="-mt-1 block h-[1.5px] max-w-0 bg-current transition-all duration-200 group-hover:max-w-full"
+    ></span>
+  </span>
+  <PlusIcon
+    className="size-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
+  />
+</a>

@@ -1,0 +1,10 @@
+---
+const { href } = Astro.props
+---
+
+<a href={href} class="group text-sm font-medium whitespace-nowrap">
+  <slot />
+  <span
+    class="-mt-0.5 block h-[1.5px] max-w-0 bg-current transition-all duration-200 group-hover:max-w-full"
+  ></span>
+</a>
