@@ -6,16 +6,24 @@ import AndreFrank from "@/assets/whoami.webp"
 ---
 
 <Layout pageTitle="About Andre Frank - Depth of Self">
-  <Section>
+  <Section class="">
     <h1 class="font-heading text-2xl font-semibold">Hi, I'm Andre</h1>
-    <Image src={AndreFrank} alt="" height={300} />
-    <p>
-      For years I looked for a method that could reach the places insight alone couldn't.
-      I understood my patterns and they kept running me. [[MADE UP: I was working in a job
-      that looked fine from the outside while carrying a lot I couldn't name. A friend
-      suggested a Hakomi session, and for the first time I felt something move instead of
-      just understanding it.]]
-    </p>
+    <div class="grid items-center gap-12 md:grid-cols-[2fr_3fr]">
+      <Image
+        src={AndreFrank}
+        alt="Andre Frank photo"
+        width={800}
+        height={1000}
+        class="relative w-full"
+      />
+      <p class="">
+        For years I looked for a method that could reach the places insight alone
+        couldn't. I understood my patterns and they kept running me. [[MADE UP: I was
+        working in a job that looked fine from the outside while carrying a lot I couldn't
+        name. A friend suggested a Hakomi session, and for the first time I felt something
+        move instead of just understanding it.]]
+      </p>
+    </div>
     <p>
       <span class="font-bold">Why I do this work:</span> I do this work because I've seen what
       happens when we stop running from our pain and turn toward the parts of us carrying it,

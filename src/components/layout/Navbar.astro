@@ -9,7 +9,13 @@ import NavLink from "@/components/shared/NavLink.astro"
 <nav class="sticky top-0 z-99 bg-accent/35 py-4 shadow-sm backdrop-blur-md">
   <div class="relative wrapper flex items-center justify-end">
     <a href="/" class="absolute left-0">
-      <Image src={Logo} alt="" class="w-60" />
+      <Image
+        src={Logo}
+        alt="Depth of Self Logo"
+        layout="fixed"
+        width={260}
+        loading="eager"
+      />
     </a>
     <div class="flex items-center gap-6">
       {mainLinks.map((item) => <NavLink href={item.href}>{item.name}</NavLink>)}

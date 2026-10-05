@@ -3,7 +3,6 @@ import Section from "@/components/shared/Section.astro"
 import CtaLink from "@/components/shared/CtaLink.astro"
 import { Image } from "astro:assets"
 import AndreFrank from "@/assets/whoami.webp"
-import { PlusIcon } from "lucide-react"
 ---
 
 <Section>
@@ -12,8 +11,10 @@ import { PlusIcon } from "lucide-react"
       <div class="absolute -right-4 -bottom-4 size-full bg-chart-1"></div>
       <Image
         src={AndreFrank}
-        alt="Andre Frank"
-        class="relative aspect-[4/5] w-full object-cover"
+        alt="Andre Frank photo"
+        width={800}
+        height={1000}
+        class="relative w-full"
       />
     </div>
     <div class="space-y-4">

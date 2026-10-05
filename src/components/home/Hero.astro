@@ -6,45 +6,59 @@ import baseHero from "@/assets/base-hero.webp"
 import baseHero2 from "@/assets/base-hero-2.webp"
 ---
 
-<header class="">
-  <div class="wrapper flex items-center justify-between gap-8 py-15">
+<header>
+  <div class="wrapper flex flex-col items-center justify-between gap-8 py-15 md:flex-row">
     <div class="flex flex-col items-start gap-6">
-      <div class="-mb-2 flex items-center gap-2 text-xs text-muted-foreground uppercase">
+      <div
+        class="reveal -mb-2 flex items-center gap-2 text-xs text-muted-foreground uppercase [--i:1]"
+      >
         <LineDotLeftHorizontal strokeWidth={1} />
         <p class="tracking-wider whitespace-nowrap [word-spacing:0.1em]">
           Barcelona • Online + In Person
         </p>
       </div>
       <div class="flex flex-col gap-4">
-        <h1 class="font-heading text-7xl font-bold">
-          You don't need <br /> to be <span
-            class="bg-[linear-gradient(to_top,#c4a787,#c4a78740)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1"
+        <h1
+          class="reveal font-heading text-5xl font-bold text-balance [--i:0] md:text-7xl"
+        >
+          You don't need to be <span
+            class="bg-[linear-gradient(to_top,#c4a78790,#c4a78740)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1"
           >
             fixed
           </span>.
         </h1>
-        <h2 class="font-heading text-6xl italic">You need to be met.</h2>
+        <h2 class="reveal font-heading text-4xl italic [--i:2] md:text-6xl">
+          You need to be met.
+        </h2>
       </div>
-      <p class="text-lg">
+      <p class="reveal text-lg [--i:1]">
         Somatic depth work for people carrying anxiety, burnout, or patterns that won't
         shift, no matter how well they understand them.
       </p>
-      <Button size={"lg"} className="">Book a Free Call</Button>
+      <Button size={"lg"} className="reveal [--i:1]">Book a Free Call</Button>
       <!-- <p class="text-xs text-muted-foreground"> -->
       <!--   30 min · No obligation · Just a conversation -->
       <!-- </p> -->
     </div>
 
-    <div class="relative flex">
+    <!-- <div class="relative flex"> -->
+    <div class="reveal relative flex [--i:2]">
       <div class="pr-7 pl-12">
-        <div class="z-2 h-135 w-105">
-          <Image src={baseHero} alt="" class="h-full w-full object-cover" />
+        <div class="z-2">
+          <Image
+            src={baseHero}
+            alt="Cozy armchair with a blanket, plant, and notebook"
+            width={800}
+            height={1000}
+            priority
+          />
         </div>
         <div class="absolute bottom-10 -left-0 -z-1 h-60 w-15 overflow-hidden">
           <Image
             src={baseHero2}
             alt=""
             class="object-right-center h-full w-full object-cover saturate-70"
+            priority
           />
         </div>
         <div class="absolute top-10 -right-0 -z-1 h-70 w-10 bg-sidebar-ring"></div>
