@@ -1,5 +1,4 @@
 ---
-import { Button } from "@/components/ui/button"
 import Section from "@/components/shared/Section.astro"
 
 const steps = [
@@ -23,20 +22,25 @@ const steps = [
 ---
 
 <Section>
-  <h2 class="font-heading text-xl font-bold">What a session is like</h2>
-  <div>
+  <h2 class="m-auto mb-4 font-heading text-3xl font-bold">What a session is like</h2>
+  <ol class="grid gap-10 md:grid-cols-4">
     {
-      steps.map((step) => (
-        <div>
-          <h3 class="font-bold">{step.title}</h3>
-          <p>{step.desc}</p>
-        </div>
+      steps.map((step, i) => (
+        <li class="border-t border-foreground/30 pt-4">
+          <span class="font-heading text-sm text-foreground">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 class="mt-2 font-heading text-xl font-bold text-foreground">
+            {step.title}
+          </h3>
+          <p class="mt-2">{step.desc}</p>
+        </li>
       ))
     }
-  </div>
-  <p class="border bg-chart-1/20 p-4">
-    This is gentle work. You stay in control, you can pause or stop at any moment, and you
-    don't need to relive painful memories for it to work.
-  </p>
-  <Button size={"lg"} className="">Book a Free Call</Button>
+  </ol>
+  <!-- idk about this section, should I remove it? -->
+  <!-- <p class="mx-auto max-w-2xl border-l-4 border-chart-1 bg-chart-1/10 p-6"> -->
+  <!--   This is gentle work. You stay in control, you can pause or stop at any moment, and you -->
+  <!--   don't need to relive painful memories for it to work. -->
+  <!-- </p> -->
 </Section>

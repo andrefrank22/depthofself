@@ -5,32 +5,29 @@ const testimonials = [
   {
     quote:
       "I could finally feel what I'd been explaining for years. It was the first time something shifted.",
-    author: "M., 34",
+    author: "Mark F. 34",
   },
   {
     quote: "I never felt pushed. I set the pace, and that's why I trusted it.",
-    author: "L., 41",
+    author: "Liana T. 41",
   },
   {
     quote: "I came for the anxiety and left understanding where it came from.",
-    author: "S., 29",
+    author: "Sam A. 29",
   },
 ]
 ---
 
-<Section class="bg-chart-1/40">
-  <h2 class="font-heading text-xl font-bold">What people say</h2>
-  <!-- {testimonials.map((testimonial) => <p>{testimonial.quote}</p>)} -->
-  <div class="space-y-4">
+<Section class="bg-primary text-white">
+  <h2 class="m-auto font-heading text-3xl font-bold">What people say</h2>
+  <div class="grid grid-cols-3 gap-8">
     {
-      // USE A SHADCN COMPONENT INSTEAD
       testimonials.map(({ quote, author }) => (
-        <figure>
-          <blockquote>
-            <p>“{quote}”</p>
-          </blockquote>
-          <figcaption>— {author}</figcaption>
-        </figure>
+        <div class="max-w-sm gap-0 rounded-md border px-8 py-6">
+          <p class="text-7xl">❝</p>
+          <p class="mb-4">{quote}</p>
+          <p class="text-sm italic">{author}</p>
+        </div>
       ))
     }
   </div>

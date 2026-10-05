@@ -2,30 +2,34 @@
 import Section from "@/components/shared/Section.astro"
 
 const points = [
-  {
-    desc: "You've done years of talk therapy. You can explain your patterns perfectly, and they still run you.",
-  },
-  {
-    desc: "The anxiety lives in your chest and your shoulders, not in your reasoning.",
-  },
-  {
-    desc: "Something from childhood is still driving, and you can't find the wheel.",
-  },
-  {
-    desc: "You're exhausted from holding it all together.",
-  },
-  {
-    desc: "You feel disconnected from yourself and can't say when that started.",
-  },
-  {
-    desc: "You don't need to have it figured out to begin. All are welcome here.",
-  },
+  "You've done years of talk therapy. You can explain your patterns perfectly, and they still run you.",
+  "The anxiety lives in your chest and your shoulders, not in your reasoning.",
+  "Something from childhood is still driving, and you can't find the wheel.",
+  "You're exhausted from holding it all together.",
+  "You feel disconnected from yourself and can't say when that started.",
 ]
 ---
 
 <Section class="bg-chart-1/40">
-  <h2 class="font-heading text-xl font-bold">Sounds Familiar?</h2>
-  <div class="flex flex-col gap-2">
-    {points.map((point) => <p>- {point.desc}</p>)}
+  <div class="m-auto grid gap-14 md:grid-cols-[3fr_2fr]">
+    <ul class="space-y-12">
+      {
+        points.map((point) => (
+          <li class="max-w-md border-l-2 border-chart-1 pl-5 text-xl">
+          <!-- <li class="max-w-md border-l-2 border-chart-1 pl-5 font-heading text-xl leading-snug md:even:ml-24"> -->
+            {point}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="md:sticky md:top-24 md:self-start md:text-right">
+      <h2 class="mb-4 font-heading text-3xl font-bold md:text-4xl">
+        Sounds <em class="font-normal">familiar?</em>
+      </h2>
+      <p class="text-lg italic">
+        You don't need to have it figured out to begin. <br class="hidden md:block" />
+        All are welcome here.
+      </p>
+    </div>
   </div>
 </Section>
