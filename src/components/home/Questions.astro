@@ -1,0 +1,56 @@
+---
+import Section from "@/components/shared/Section.astro"
+import SectionTitle from "@/components/shared/SectionTitle.astro"
+import { PlusIcon } from "lucide-react"
+
+const faqs = [
+  {
+    question: "Do you take insurance?",
+    answer:
+      "Currently, I operate as an out-of-network provider. This allows us to keep our work strictly confidential and focused entirely on your healing rather than diagnostic codes. I can provide superbills upon request for you to submit to your insurance for potential reimbursement.",
+  },
+  {
+    question: "Are sessions held online or in person?",
+    answer:
+      "I offer both virtual sessions via a secure telehealth platform and in-person sessions at my office. We can determine which format works best for your nervous system and schedule during our initial consultation.",
+  },
+  {
+    question: "How is this different from traditional talk therapy?",
+    answer:
+      "While traditional talk therapy often engages only the cognitive mind (top-down), somatic methods like Hakomi and IFS include your body's present-moment experience (bottom-up). We don't just talk about your past; we study how your history lives in your physical sensations, posture, and nervous system right now.",
+  },
+  {
+    question: "What should I expect in a consultation?",
+    answer:
+      "The 20-minute consultation is a low-pressure space for us to meet. You can share a bit about what brings you in, I will explain more about how I work, and we can sense if our energies are a good fit for this deep work. There is no obligation to book a full session afterward.",
+  },
+]
+---
+
+<Section>
+  <div class="mx-auto w-full max-w-3xl">
+    <div class="m-auto pb-8 text-center">
+      <SectionTitle>
+        Frequently <em>asked questions</em>
+      </SectionTitle>
+    </div>
+
+    <div class="space-y-6">
+      {
+        faqs.map((faq) => (
+          <details class="group border-b border-gray-300 pb-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-lg font-medium transition-colors hover:text-primary md:text-xl">
+              <span>{faq.question}</span>
+              <span class="transition-transform duration-300 group-open:rotate-45">
+                <PlusIcon />
+              </span>
+            </summary>
+            <div class="mt-4 animate-in leading-relaxed text-muted-foreground duration-200 fade-in slide-in-from-top-2">
+              <p>{faq.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>

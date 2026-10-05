@@ -7,17 +7,17 @@ import ApproachTeaser from "@/components/home/ApproachTeaser.astro"
 import AboutTeaser from "@/components/home/AboutTeaser.astro"
 import Testimonials from "@/components/home/Testimonials.astro"
 import Offers from "@/components/home/Offers.astro"
+import Questions from "@/components/home/Questions.astro"
 import { Button } from "@/components/ui/button"
 ---
 
 <Layout pageTitle="Hakomi & IFS Sessions - Depth of Self">
   <Hero />
   <Recognition />
-  <SessionSteps />
-  <ApproachTeaser />
   <AboutTeaser />
+  <ApproachTeaser />
+  <SessionSteps />
   <Testimonials />
   <Offers />
-  <!-- Should I add a FAQ here after Offers instead? -->
-  <!-- Look more into design to find the best location -->
+  <Questions />
 </Layout>

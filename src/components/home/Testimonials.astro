@@ -1,5 +1,6 @@
 ---
 import Section from "@/components/shared/Section.astro"
+import SectionTitle from "@/components/shared/SectionTitle.astro"
 
 const testimonials = [
   {
@@ -18,15 +19,19 @@ const testimonials = [
 ]
 ---
 
-<Section class="bg-primary text-white">
-  <h2 class="m-auto font-heading text-3xl font-bold">What people say</h2>
-  <div class="grid grid-cols-3 gap-8">
+<Section class="bg-primary text-primary-foreground">
+  <div class="m-auto pb-8">
+    <SectionTitle>
+      In their own <em>words</em>
+    </SectionTitle>
+  </div>
+  <div class="grid gap-6 md:grid-cols-3">
     {
       testimonials.map(({ quote, author }) => (
-        <div class="max-w-sm gap-0 rounded-md border px-8 py-6">
-          <p class="text-7xl">❝</p>
-          <p class="mb-4">{quote}</p>
-          <p class="text-sm italic">{author}</p>
+        <div class="flex flex-col rounded-md border border-white/15 bg-white/3 p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-white/30 hover:bg-white/8 hover:shadow-lg">
+          <p class="font-heading text-6xl leading-none text-white/40">❝</p>
+          <p class="mt-2 flex-1 font-heading text-lg leading-relaxed">{quote}</p>
+          <p class="mt-6 text-sm text-white/70 italic">{author}</p>
         </div>
       ))
     }
