@@ -1,28 +1,29 @@
 ---
-import { Button } from "@/components/ui/button"
-import { LineDotLeftHorizontal } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
 import { Image } from "astro:assets"
 import baseHero from "@/assets/base-hero.webp"
 import baseHero2 from "@/assets/base-hero-2.webp"
+import DepthOfSelf1 from "@/assets/DepthofSelf_mask.svg"
+import Eyebrow from "@/components/shared/Eyebrow.astro"
 ---
 
 <header>
-  <div class="wrapper flex flex-col items-center justify-between gap-8 py-15 md:flex-row">
+  <div
+    class="relative wrapper flex flex-col items-center justify-between gap-8 py-15 md:flex-row"
+  >
+    <Image
+      src={DepthOfSelf1}
+      alt=""
+      class="reveal pointer-events-none absolute top-1/2 -left-20 -z-10 h-[90%] w-auto max-w-none -translate-y-1/2 opacity-10 grayscale [--i:0] md:-left-40"
+    />
     <div class="flex flex-col items-start gap-6">
-      <div
-        class="reveal -mb-2 flex items-center gap-2 text-xs text-muted-foreground uppercase [--i:1]"
-      >
-        <LineDotLeftHorizontal strokeWidth={1} />
-        <p class="tracking-wider whitespace-nowrap [word-spacing:0.1em]">
-          Barcelona • Online + In Person
-        </p>
-      </div>
+      <Eyebrow>Barcelona • Online + In Person</Eyebrow>
       <div class="flex flex-col gap-4">
         <h1
           class="reveal font-heading text-5xl font-bold text-balance [--i:0] md:text-7xl"
         >
           You don't need to be <span
-            class="bg-[linear-gradient(to_top,#c4a78790,#c4a78740)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1"
+            class="bg-[linear-gradient(to_top,#016d4260,#016d4210)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1"
           >
             fixed
           </span>.
@@ -35,21 +36,33 @@ import baseHero2 from "@/assets/base-hero-2.webp"
         Somatic depth work for people carrying anxiety, burnout, or patterns that won't
         shift, no matter how well they understand them.
       </p>
-      <Button size={"lg"} className="reveal [--i:1]">Book a free call</Button>
-      <!-- <p class="text-xs text-muted-foreground"> -->
-      <!--   30 min · No obligation · Just a conversation -->
-      <!-- </p> -->
+      <a
+        href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
+        class={`${buttonVariants({ size: "lg" })} reveal [--i:1]`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Book a free call
+      </a>
     </div>
 
-    <!-- <div class="relative flex"> -->
     <div class="reveal relative flex [--i:2]">
       <div class="pr-7 pl-12">
-        <div class="z-2">
+        <div class="relative">
+          <div
+            class="absolute -top-4 -left-4 -z-1 size-full rounded-2xl border border-foreground/10"
+          >
+          </div>
+          <div
+            class="absolute -right-4 -bottom-4 -z-1 size-full rounded-2xl border border-foreground/10"
+          >
+          </div>
           <Image
             src={baseHero}
             alt="Cozy armchair with a blanket, plant, and notebook"
             width={800}
             height={1000}
+            class="rounded-2xl"
             priority
           />
         </div>
@@ -57,11 +70,12 @@ import baseHero2 from "@/assets/base-hero-2.webp"
           <Image
             src={baseHero2}
             alt=""
-            class="object-right-center h-full w-full object-cover saturate-70"
+            class="object-right-center h-full w-full rounded-2xl object-cover saturate-70"
             priority
           />
         </div>
-        <div class="absolute top-10 -right-0 -z-1 h-70 w-10 bg-sidebar-ring"></div>
+        <div class="absolute top-10 -right-0 -z-1 h-70 w-10 rounded-2xl bg-sidebar-ring">
+        </div>
       </div>
     </div>
   </div>

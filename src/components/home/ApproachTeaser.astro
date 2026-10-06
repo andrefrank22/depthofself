@@ -2,19 +2,14 @@
 import Section from "@/components/shared/Section.astro"
 import SectionTitle from "@/components/shared/SectionTitle.astro"
 import CtaLink from "@/components/shared/CtaLink.astro"
-import { Separator } from "@/components/ui/separator.tsx"
-import { PlusIcon } from "lucide-react"
 ---
 
-<Section class="bg-chart-1/40">
+<Section class="border-y bg-chart-1/20">
   <div class="grid gap-8 md:grid-cols-[1fr_auto_2fr]">
-    <div class="flex flex-col justify-center">
-      <SectionTitle>
-        Two methods, <em>one root</em>
-      </SectionTitle>
+    <div class="flex flex-col justify-center border-r border-r-foreground/10 pr-8">
+      <SectionTitle>Two methods, <em>one root</em></SectionTitle>
       <CtaLink href={"/approach"}>How the work works</CtaLink>
     </div>
-    <Separator className="hidden bg-black/20 md:block" orientation="vertical" />
     <div class="max-w-prose space-y-4 text-lg">
       <p>
         I work with Hakomi and Internal Family Systems (IFS). Hakomi is a body-based,

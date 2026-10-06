@@ -20,20 +20,18 @@ const testimonials = [
 ---
 
 <Section class="bg-primary text-primary-foreground">
-  <div class="m-auto pb-8">
-    <SectionTitle>
-      In their own <em>words</em>
-    </SectionTitle>
-  </div>
-  <div class="grid gap-6 md:grid-cols-3">
-    {
-      testimonials.map(({ quote, author }) => (
-        <div class="flex flex-col rounded-md border border-white/15 bg-white/3 p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-white/30 hover:bg-white/8 hover:shadow-lg">
-          <p class="font-heading text-6xl leading-none text-white/40">❝</p>
-          <p class="mt-2 flex-1 font-heading text-lg leading-relaxed">{quote}</p>
-          <p class="mt-6 text-sm text-white/70 italic">{author}</p>
-        </div>
-      ))
-    }
+  <div class="flex flex-col items-center gap-12">
+    <SectionTitle>In their own <em>words</em></SectionTitle>
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        testimonials.map(({ quote, author }) => (
+          <div class="flex flex-col rounded-2xl border border-white/15 bg-white/4 p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-white/30 hover:bg-white/8 hover:shadow-lg">
+            <p class="font-heading text-6xl leading-none text-white/40">❝</p>
+            <p class="mt-2 flex-1 font-heading text-lg leading-relaxed">{quote}</p>
+            <p class="mt-6 text-sm text-white/70 italic">{author}</p>
+          </div>
+        ))
+      }
+    </div>
   </div>
 </Section>

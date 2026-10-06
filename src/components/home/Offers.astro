@@ -6,91 +6,100 @@ import { buttonVariants } from "@/components/ui/button"
 const offers = [
   {
     title: "Free Discovery Call",
-    meta: ["30 min", "Free", "Online"],
-    text: "A short, no-obligation conversation to see whether we're a good fit. Bring your questions and your hesitations. We'll do a brief inner exploration of your parts, so you leave with a clear idea of what this work could look like for you.",
-    included: ["Missing here a point at least?"],
+    price: "Free",
+    meta: ["30 min", "Online"],
+    text: "A short, no-obligation conversation to see whether we're a good fit.",
+    link: "https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720",
+    included: [
+      "Space for questions and hesitations",
+      "A brief inner exploration of your parts",
+      "A clear idea of what this work is like",
+    ],
     cta: "Book a free call",
     featured: true,
   },
   {
     title: "Single Session",
-    meta: ["60 min", "$100", "In person or online"],
-    text: "A safe, spacious hour to explore what's underneath the anxiety, grief, or overwhelm, and to work with the parts of you carrying it.",
+    price: "$100",
+    meta: ["60 min", "In person or online"],
+    text: "A safe, spacious hour to work with the parts of you carrying anxiety, grief, or overwhelm.",
+    link: "https://app.acuityscheduling.com/schedule/df303576/appointment/69518270/calendar/10887720",
     included: [
-      "An integration of IFS and Hakomi approaches",
-      "A focus on emotional safety, clarity, and softening",
+      "An integration of IFS and Hakomi",
+      "Emotional safety, clarity, softening",
     ],
-    cta: "Book this session - $100",
+    cta: "Book this session",
   },
   {
     title: "5-Session Series",
-    meta: ["5 × 60 min", "$400", "In person or online"],
+    price: "$400",
+    meta: ["5 × 60 min", "In person or online"],
     text: "Support for ongoing change, or for a period of transition or difficulty. Five sessions cost less than five single ones.",
+    link: "https://app.acuityscheduling.com/schedule/df303576/appointment/76313956/calendar/10887720",
     included: [
       "More clarity and self-understanding",
       "A deeper connection to your inner world",
-      "Practical, embodied tools to support your healing",
+      "Practical, embodied tools for healing",
     ],
-    cta: "Book this series - $400",
+    cta: "Book this series",
   },
 ]
 ---
 
-<Section class="bg-chart-1/40">
-  <div class="m-auto pb-8">
-    <SectionTitle>
-      How we can <em>work together</em>
-    </SectionTitle>
-  </div>
-  <div class="grid gap-6 lg:grid-cols-[1fr_1fr_1fr] lg:items-stretch">
-    {
-      offers.map((o) => (
-        <article
-          class:list={[
-            "flex flex-col rounded-md p-8",
-            o.featured
-              ? "border-3 border-sidebar/40 bg-primary text-primary-foreground shadow-xl"
-              : "border border-foreground/15 bg-background",
-          ]}
-        >
-          <h3 class="font-heading text-2xl font-bold">{o.title}</h3>
-          <p
+<Section class="border-y bg-chart-1/20">
+  <div class="flex flex-col items-center gap-12">
+    <SectionTitle>How we can <em>work together</em></SectionTitle>
+    <div class="grid gap-6 lg:grid-cols-[1fr_1fr_1fr] lg:items-stretch">
+      {
+        offers.map((offer) => (
+          <article
             class:list={[
-              "mt-2 text-sm",
-              o.featured ? "text-primary-foreground/70" : "text-foreground/60",
+              "flex flex-col rounded-2xl p-8",
+              offer.featured
+                ? "border-3 border-sidebar/40 bg-primary text-primary-foreground shadow-xl"
+                : "border bg-background",
             ]}
           >
-            {o.meta.join(" · ")}
-          </p>
-          <p class="mt-6">{o.text}</p>
-          {o.included && (
-            <ul class="mt-6 space-y-2 text-sm">
-              {o.included.map((item) => (
-                <li class="flex gap-2">
-                  <span aria-hidden="true" class="opacity-60">
-                    ✓
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
-          <div class="mt-auto pt-8">
-            <a
-              href="/contact#book"
+            <h3 class="font-heading text-2xl font-bold">{offer.title}</h3>
+            <p class="mt-4 font-heading text-5xl font-bold">{offer.price}</p>
+            <p
               class:list={[
-                buttonVariants({
-                  variant: o.featured ? "secondary" : "default",
-                  size: "lg",
-                }),
-                "w-full",
+                "mt-2 text-sm",
+                offer.featured ? "text-primary-foreground/70" : "text-foreground/60",
               ]}
             >
-              {o.cta}
-            </a>
-          </div>
-        </article>
-      ))
-    }
+              {offer.meta.join(" · ")}
+            </p>
+            <p class="mt-6">{offer.text}</p>
+            {offer.included && (
+              <ul class="mt-6 text-sm">
+                {offer.included.map((item) => (
+                  <li class="flex gap-2">
+                    <span class="opacity-60">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div class="mt-auto pt-6">
+              <a
+                href={offer.link}
+                class:list={[
+                  buttonVariants({
+                    variant: offer.featured ? "secondary" : "default",
+                    size: "lg",
+                  }),
+                  "w-full",
+                ]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {offer.cta}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </div>
 </Section>

@@ -11,12 +11,10 @@ const points = [
 ]
 ---
 
-<Section class="bg-chart-1/40">
-  <div class="grid gap-0 border border-foreground/10 md:grid-cols-[2fr_3fr]">
+<Section class="border-y bg-chart-1/20">
+  <div class="grid border-y border-foreground/10 md:grid-cols-[2fr_3fr]">
     <div class="px-12 py-30 md:sticky md:top-18 md:self-start">
-      <SectionTitle>
-        Does this sound <em>familiar?</em>
-      </SectionTitle>
+      <SectionTitle>Does this sound <em>familiar?</em></SectionTitle>
       <p class="mt-4 text-lg italic">
         You don't need to have it figured out to begin. All are welcome here.
       </p>
@@ -24,7 +22,7 @@ const points = [
     <ul class="divide-y divide-foreground/10">
       {
         points.map((point) => (
-          <li class="border-l border-l-foreground/10 px-10 py-30 font-heading text-2xl leading-snug lg:text-3xl">
+          <li class="border-l border-l-foreground/10 px-10 py-30 font-heading text-2xl leading-snug text-foreground/80 lg:text-3xl">
             {point}
           </li>
         ))
@@ -32,23 +30,3 @@ const points = [
     </ul>
   </div>
 </Section>
-
-<!-- <Section class="bg-chart-1/40"> -->
-<!--   <div class="grid gap-12 md:grid-cols-[3fr_2fr] md:gap-20"> -->
-<!--     <ul class="divide-y divide-foreground/15 border-y border-foreground/15"> -->
-<!--       { -->
-<!--         points.map((point) => ( -->
-<!--           <li class="py-25 font-heading text-2xl leading-snug lg:text-3xl">{point}</li> -->
-<!--         )) -->
-<!--       } -->
-<!--     </ul> -->
-<!--     <div class="border-y border-foreground/15 py-25 md:sticky md:top-18 md:self-start"> -->
-<!--       <h2 class="font-heading text-4xl font-bold md:text-5xl"> -->
-<!--         Sounds <em class="font-normal">familiar?</em> -->
-<!--       </h2> -->
-<!--       <p class="mt-4 text-lg italic"> -->
-<!--         You don't need to have it figured out to begin. All are welcome here. -->
-<!--       </p> -->
-<!--     </div> -->
-<!--   </div> -->
-<!-- </Section> -->
