@@ -1,27 +1,32 @@
 ---
-import { Image } from "astro:assets"
-import Logo from "@/assets/logo-bg.png"
-import { linkGroups } from "@/data/links"
 import NavLink from "@/components/shared/NavLink.astro"
+import { Image } from "astro:assets"
+import DS_lockup from "@/assets/DepthofSelf_lockup.svg"
+import { linkGroups } from "@/data/links"
 
 const currentYear = new Date().getFullYear()
 ---
 
-<footer class="py-16">
+<footer class="border-t bg-chart-1/20 py-16 pt-25">
   <div class="wrapper space-y-12">
     <div class="flex flex-col justify-between gap-10 md:flex-row">
       <div>
-        <a href="/" class="">
-          <Image src={Logo} alt="Depth of Self Logo" layout="fixed" width={380} />
+        <a href="/" class="flex items-center gap-2">
+          <Image
+            src={DS_lockup}
+            alt="Depth of Self Logo"
+            class="h-32 w-auto"
+            loading="eager"
+          />
         </a>
         <div
-          class="mt-4 max-w-2xl space-y-1.5 border-t pt-8 text-xs leading-relaxed text-muted-foreground"
+          class="mt-4 max-w-2xl space-y-1.5 pt-10 text-xs leading-relaxed text-foreground/60"
         >
           <p>
             I offer Hakomi and Internal Family Systems sessions. This is not emergency or
             psychiatric care.
           </p>
-          <p class="text-[11px] text-muted-foreground/80">
+          <p class="text-[11px] text-foreground/60">
             In crisis? Call <a href="tel:112" class="underline hover:text-foreground"
               >112</a
             > (Emergency) or <a href="tel:024" class="underline hover:text-foreground"
@@ -34,9 +39,11 @@ const currentYear = new Date().getFullYear()
         {
           linkGroups.map((column) => (
             <div class="flex flex-col items-start gap-4">
-              <h3 class="pb-2 font-bold">{column.title}</h3>
+              <h3 class="pb-2 font-heading text-lg font-bold">{column.title}</h3>
               {column.items.map((item) => (
-                <NavLink href={item.href}>{item.name}</NavLink>
+                <NavLink href={item.href} footer>
+                  {item.name}
+                </NavLink>
               ))}
             </div>
           ))
@@ -44,11 +51,11 @@ const currentYear = new Date().getFullYear()
       </div>
     </div>
     <div
-      class="flex flex-col items-start justify-between gap-4 border-t border-border/30 pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center"
+      class="flex flex-col items-start justify-between gap-4 border-t pt-8 text-xs text-foreground/60 sm:flex-row sm:items-center"
     >
       <p>© {currentYear} Depth of Self. All rights reserved.</p>
       <div class="flex items-center gap-2">
-        <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500/70"></span>
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
         <span>Barcelona, Spain</span>
       </div>
     </div>
