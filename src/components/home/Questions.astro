@@ -36,7 +36,7 @@ const faqs = [
       {
         faqs.map((faq) => (
           <details name="faq" class="group border-b border-foreground/10 pb-6">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors group-open:text-primary hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
               <span>{faq.question}</span>
               <span class="shrink-0 transition-transform duration-300 group-open:rotate-45">
                 <PlusIcon />
