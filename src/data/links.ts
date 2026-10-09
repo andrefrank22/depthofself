@@ -9,16 +9,16 @@ export const linkGroups = [
   {
     title: "Social",
     items: [
-      { name: "Instagram", href: "#" },
-      { name: "LinkedIn", href: "#" },
-      { name: "X", href: "#" },
+      { name: "Instagram", href: "http://instagram.com" },
+      { name: "LinkedIn", href: "http://linkedin.com" },
+      { name: "X", href: "http://x.com" },
     ],
   },
   {
     title: "Legal",
     items: [
-      { name: "Privacy Policy", href: "#" },
-      { name: "Terms of Service", href: "#" },
+      { name: "Privacy Policy", href: "/privacy" },
+      { name: "Terms of Service", href: "/terms" },
     ],
   },
 ]
