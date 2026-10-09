@@ -5,26 +5,29 @@ import { Image } from "astro:assets"
 import DS_mask from "@/assets/DepthofSelf_mask.svg"
 import DS_wordmark from "@/assets/DepthofSelf_wordmark.svg"
 import { mainLinks } from "@/data/links"
+import { Menu } from "@/components/layout/Menu"
 ---
 
-<nav class="sticky top-0 z-99 bg-accent/35 py-4 shadow-sm backdrop-blur-md">
-  <div class="relative wrapper flex items-center justify-end">
-    <a href="/" class="absolute left-0 flex items-center gap-2.5">
+<nav class="sticky top-0 z-10 bg-accent/35 py-4 shadow-sm backdrop-blur-md">
+  <div class="wrapper flex justify-between">
+    <a href="/" class="flex items-center gap-2.5">
       <Image
         src={DS_mask}
         alt="Depth of Self Logo text"
-        class="h-15 w-auto"
+        class="h-14 w-auto"
         loading="eager"
       />
       <Image
         src={DS_wordmark}
         alt="Depth of Self Logo text"
-        class="h-10 w-auto"
+        class="hidden h-10 w-auto md:block"
         loading="eager"
       />
     </a>
     <div class="flex items-center gap-6">
-      {mainLinks.map((item) => <NavLink href={item.href}>{item.name}</NavLink>)}
+      <div class="hidden gap-6 md:inline-flex">
+        {mainLinks.map((item) => <NavLink href={item.href}>{item.name}</NavLink>)}
+      </div>
       <a
         href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
         class={buttonVariants({ size: "lg" })}
@@ -33,6 +36,9 @@ import { mainLinks } from "@/data/links"
       >
         Book a free call
       </a>
+      <div class="block md:hidden">
+        <Menu client:load />
+      </div>
     </div>
   </div>
 </nav>
