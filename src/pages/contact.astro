@@ -1,17 +1,286 @@
 ---
 import Layout from "@/layouts/main.astro"
 import Section from "@/components/shared/Section.astro"
+import SectionTitle from "@/components/shared/SectionTitle.astro"
+import Separator from "@/components/shared/Separator.astro"
+import Eyebrow from "@/components/shared/Eyebrow.astro"
+import { PlusIcon } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { ArrowRightIcon } from "lucide-react"
+
+const faqs = [
+  {
+    question: "Is the call really free?",
+    answer: "Yes. 30 minutes, no obligation. [[ASK ANDRE: confirm]]",
+  },
+  {
+    question: "Do you work online or in person?",
+    answer: "[[ASK ANDRE: online / in person in Barcelona / both]]",
+  },
+  { question: "What languages do you work in?", answer: "[[ASK ANDRE: languages]]" },
+  {
+    question: "How much are sessions?",
+    answer: "[[ASK ANDRE: price, length, cancellation policy]]",
+  },
+  { question: "How soon will you reply?", answer: "[[MADE UP: within 2 working days]]" },
+]
 ---
 
 <Layout pageTitle="Get in touch - Depth of Self">
-  <Section>
-    <h1 class="font-heading text-2xl font-semibold">Book a free call</h1>
-    <p>
-      30 minutes, by video. We'll talk about what brought you here, I'll explain how I
-      work, and we'll both see whether it feels right. No obligation.
-    </p>
+  <Section class="shadow-xs">
+    <div class="grid gap-15">
+      <div class="grid gap-16 md:grid-cols-[3fr_2fr]">
+        <div class="space-y-6">
+          <Eyebrow>Contact Me</Eyebrow>
+          <h1
+            class="reveal font-heading text-4xl font-semibold text-balance [--i:0] md:text-5xl"
+          >
+            Get in touch
+          </h1>
+          <p class="reveal max-w-xl leading-relaxed text-foreground/80 [--i:2]">
+            If you have a specific question, be sure to check out my
+            <a class="font-medium text-primary" href="#faq"> FAQ </a>
+            section first. If you still can't find what you're looking for, feel free to fill
+            out the contact form below or send me an email directly at
+            <a class="font-medium text-primary" href=""> hello@depthofself.com</a>
+          </p>
+        </div>
+        <div
+          class="reveal [container-type:inline-size] relative aspect-[2/1] w-full max-w-sm [--i:1]"
+        >
+          <div
+            class="orb -left-1 border border-foreground/10 bg-primary/5 [animation-name:meet-left]"
+          >
+          </div>
+          <div
+            class="orb -right-1 border border-foreground/10 bg-primary/5 [animation-name:meet-right]"
+          >
+          </div>
 
-    <h2 class="font-heading text-lg font-semibold">Prefer to write first?</h2>
-    <!-- Use a form here - shadcn which one to use -->
+          <div class="absolute inset-0 grid place-items-center">
+            <span
+              class="symbol glyph h-3 w-3 rounded-full bg-primary/10 [animation-name:glyph-left]"
+            ></span>
+            <span
+              class="symbol glyph h-3 w-3 rounded-full border border-foreground/15 [animation-name:glyph-right]"
+            ></span>
+          </div>
+        </div>
+      </div>
+      <Separator />
+      <div class="m-auto grid items-center gap-12 md:grid-cols-2">
+        <div class="reveal [--i:1]">
+          <form
+            id="contact-form"
+            method="POST"
+            action="/api/contact"
+            class="space-y-6 rounded-2xl border bg-background/80 p-8"
+            style="--d:120ms"
+          >
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div class="space-y-2">
+                <label for="name" class="text-sm font-medium">Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="given-name"
+                  class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none placeholder:text-muted-foreground/70 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+                />
+              </div>
+              <div class="space-y-2">
+                <label for="email" class="text-sm font-medium">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none placeholder:text-muted-foreground/70 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="message" class="text-sm font-medium"
+                >What would you like to talk about?</label
+              >
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                required
+                placeholder="Whatever feels right to share."
+                class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none placeholder:text-muted-foreground/70 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+              ></textarea>
+            </div>
+
+            <!-- Honeypot: hidden from people, bots fill it -->
+            <div class="absolute -left-[9999px]">
+              <label
+                >Company <input
+                  type="text"
+                  name="company"
+                  tabindex="-1"
+                  autocomplete="off"
+                /></label
+              >
+            </div>
+
+            <label
+              class="flex items-center gap-3 text-xs leading-relaxed text-muted-foreground"
+            >
+              <input
+                type="checkbox"
+                name="consent"
+                required
+                class="mt-0.5 size-4 shrink-0 accent-primary"
+              />
+              <span>
+                I agree that Andre may use these details to reply to me. See the <a
+                  href="/privacy"
+                  class="underline underline-offset-2"
+                >
+                  privacy policy</a
+                >.
+              </span>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
+                class={`${buttonVariants({ variant: "default-outline", size: "lg" })}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send message <ArrowRightIcon />
+              </a>
+              <p class="text-sm text-muted-foreground">I reply within 2 working days</p>
+            </div>
+          </form>
+        </div>
+        <div class="reveal space-y-4 font-heading italic [--i:2]">
+          <p class="text-xl leading-relaxed text-foreground/80">
+            "Transformation occurs when formative core beliefs, activated along with their
+            deeply ingrained and complex, original experiential patterns"
+          </p>
+          <p class="text-right text-sm text-foreground/60">- Halko Weiss</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Should I use the same section I have in offers? Should we split them? A single page for 
+  that? Think and discuss with Andre about it  -->
+  <Section id="faq" class="scroll-mt-15 border-t shadow-xs">
+    <div class="mx-auto flex w-full max-w-3xl flex-col gap-12">
+      <div class="text-center">
+        <SectionTitle>Frequently <em>asked questions</em></SectionTitle>
+      </div>
+      <div class="space-y-6">
+        {
+          faqs.map((faq) => (
+            <details name="faq" class="group border-b border-foreground/10 pb-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors group-open:text-primary hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <span class="shrink-0 transition-transform duration-300 group-open:rotate-45">
+                  <PlusIcon className="size-5" />
+                </span>
+              </summary>
+              <div class="animate-in pt-4 text-foreground/80 duration-200 fade-in slide-in-from-top-2">
+                <p>{faq.answer}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
   </Section>
 </Layout>
+
+<style>
+  /* Section add */
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
+  }
+
+  /* Section add */
+  .orb {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    animation-duration: 3s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+  }
+  @keyframes meet-left {
+    to {
+      transform: translateX(40%);
+    }
+  }
+  @keyframes meet-right {
+    to {
+      transform: translateX(-40%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb {
+      animation: none;
+      transform: translateX(20%);
+    }
+    .orb.right-0 {
+      transform: translateX(-20%);
+    }
+  }
+
+  .glyph {
+    grid-area: 1 / 1;
+    animation-duration: 3s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+  @keyframes glyph-left {
+    from {
+      transform: translateX(calc(-25cqw - 2.25rem));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes glyph-right {
+    from {
+      transform: translateX(calc(25cqw + 2.25rem));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glyph {
+      animation: none;
+    }
+  }
+</style>
