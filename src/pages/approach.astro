@@ -50,41 +50,41 @@ const selfQualities = [
   "Connectedness",
 ]
 
-const parts = [
-  {
-    name: "Managers",
-    text: "Keep life running. They plan, please, criticise and control so that nothing painful gets close.",
-  },
-  {
-    name: "Firefighters",
-    text: "Step in fast when pain surfaces: numbing, scrolling, anger, overworking. Loud, but trying to help.",
-  },
-  {
-    name: "Exiles",
-    text: "Younger, hurt parts carrying old pain. The others work hard to keep them out of sight.",
-  },
-]
-
-const flow = [
-  {
-    n: "01",
-    title: "Notice",
-    method: "Hakomi",
-    text: "We slow down and find what's alive right now: a tightness, a breath, a feeling.",
-  },
-  {
-    n: "02",
-    title: "Meet",
-    method: "IFS",
-    text: "We get to know the part behind it, with curiosity instead of a plan to change it.",
-  },
-  {
-    n: "03",
-    title: "Stay",
-    method: "Both",
-    text: "You stay with the experience kindly, at your pace, until something shifts or settles.",
-  },
-]
+// const parts = [
+//   {
+//     name: "Managers",
+//     text: "Keep life running. They plan, please, criticise and control so that nothing painful gets close.",
+//   },
+//   {
+//     name: "Firefighters",
+//     text: "Step in fast when pain surfaces: numbing, scrolling, anger, overworking. Loud, but trying to help.",
+//   },
+//   {
+//     name: "Exiles",
+//     text: "Younger, hurt parts carrying old pain. The others work hard to keep them out of sight.",
+//   },
+// ]
+//
+// const flow = [
+//   {
+//     n: "01",
+//     title: "Notice",
+//     method: "Hakomi",
+//     text: "We slow down and find what's alive right now: a tightness, a breath, a feeling.",
+//   },
+//   {
+//     n: "02",
+//     title: "Meet",
+//     method: "IFS",
+//     text: "We get to know the part behind it, with curiosity instead of a plan to change it.",
+//   },
+//   {
+//     n: "03",
+//     title: "Stay",
+//     method: "Both",
+//     text: "You stay with the experience kindly, at your pace, until something shifts or settles.",
+//   },
+// ]
 ---
 
 <Layout pageTitle="How it works - Depth of Self">
@@ -137,7 +137,7 @@ const flow = [
       </div>
       <Separator />
       <div class="grid gap-8 md:grid-cols-2">
-        <div data-reveal>
+        <div>
           <article class="h-full space-y-4 rounded-xl border bg-background p-8">
             <p class="text-xs tracking-widest text-muted-foreground uppercase">
               Body & Presence
@@ -165,7 +165,7 @@ const flow = [
           </article>
         </div>
 
-        <div data-reveal style="--d:120ms">
+        <div style="--d:120ms">
           <article class="h-full space-y-4 rounded-xl border bg-background p-8">
             <p class="text-xs tracking-widest text-muted-foreground uppercase">
               Mind & Multiplicity
@@ -195,142 +195,158 @@ const flow = [
       </div>
     </div>
   </Section>
-  <Section>
-    <div class="space-y-3" data-reveal>
-      <h2 class="font-heading text-xl font-semibold">Meet the parts</h2>
-      <p class="max-w-2xl text-muted-foreground">
-        IFS groups parts by what they do, not by what's "wrong" with them. None of them
-        are the enemy.
-      </p>
-    </div>
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      {
-        parts.map((p, i) => (
-          <div data-reveal style={`--d:${i * 100}ms`}>
-            <div class="h-full rounded-xl border p-6 transition-colors hover:bg-muted/40">
-              <h3 class="pb-2 font-medium">{p.name}</h3>
-              <p class="text-sm leading-relaxed text-muted-foreground">{p.text}</p>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </Section>
-  <Section class="bg-muted/40">
-    <div class="space-y-3" data-reveal>
-      <h2 class="font-heading text-xl font-semibold">How they work together</h2>
-      <p class="max-w-2xl leading-relaxed text-muted-foreground">
-        Hakomi helps us find what's alive in your body right now. IFS gives us a way to be
-        in relationship with it. One brings you into the experience; the other helps you
-        stay with it kindly. [[MADE UP: describe in one more sentence how Andre actually
-        blends them in a session]]
-      </p>
-    </div>
 
-    <ol class="relative mt-12 grid gap-10 md:grid-cols-3">
-      <!-- connecting line (desktop only) -->
-      <div class="absolute top-5 right-0 left-0 hidden h-px bg-border md:block"></div>
-      {
-        flow.map((s, i) => (
-          <li class="relative" data-reveal style={`--d:${i * 120}ms`}>
-            <span class="relative z-10 grid size-10 place-items-center rounded-full border bg-background text-xs">
-              {s.n}
-            </span>
-            <h3 class="pt-4 font-medium">
-              {s.title}{" "}
-              <span class="text-xs font-normal text-muted-foreground">· {s.method}</span>
-            </h3>
-            <p class="pt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </Section>
-  <Section>
-    <div class="mx-auto max-w-3xl space-y-6" data-reveal>
-      <h2 class="font-heading text-xl font-semibold">Why the body</h2>
-      <p class="border-l-2 pl-6 font-heading text-2xl leading-snug md:text-3xl">
-        Talk therapy gave many of the people I work with real insight. Somatic work is
-        what lets that insight finally reach the body.
-      </p>
-      <p class="leading-relaxed text-muted-foreground">
-        Patterns that live in sensation, posture, and breath often can't be reasoned away,
-        but they can be met.
-      </p>
-    </div>
-  </Section>
-  <Section>
-    <div class="rounded-xl border bg-muted/40 p-8 md:p-12" data-reveal>
-      <h2 class="font-heading text-xl font-semibold">Who this may not fit</h2>
-      <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-        This work isn't a substitute for emergency or psychiatric care. If you're in
-        crisis, or need a diagnosis or a medication review, I'll point you to someone
-        qualified. I'm also glad to work alongside a psychologist or psychiatrist you
-        already see. [[ASK ANDRE: confirm wording against his actual scope of practice]]
-      </p>
-      <div class="mt-8 grid gap-8 text-sm md:grid-cols-2">
-        <div>
-          <p class="pb-2 font-medium">Often a good fit</p>
-          <ul class="space-y-1 text-muted-foreground">
-            <li>– You understand your patterns but they keep running</li>
-            <li>– You want to go at your own pace</li>
-            <li>– [[MADE UP: another "good fit" line]]</li>
-          </ul>
-        </div>
-        <div>
-          <p class="pb-2 font-medium">Maybe not the right moment</p>
-          <ul class="space-y-1 text-muted-foreground">
-            <li>– You're in acute crisis</li>
-            <li>– You're looking for a diagnosis or medication</li>
-            <li>– [[ASK ANDRE: other situations he refers out]]</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  <!-- <Section> -->
+  <!--   <div class="space-y-3" > -->
+  <!--     <h2 class="font-heading text-xl font-semibold">Meet the parts</h2> -->
+  <!--     <p class="max-w-2xl text-muted-foreground"> -->
+  <!--       IFS groups parts by what they do, not by what's "wrong" with them. None of them -->
+  <!--       are the enemy. -->
+  <!--     </p> -->
+  <!--   </div> -->
+  <!--   <div class="mt-10 grid gap-6 md:grid-cols-3"> -->
+  <!--     { -->
+  <!--       parts.map((p, i) => ( -->
+  <!--         <div  style={`--d:${i * 100}ms`}> -->
+  <!--           <div class="h-full rounded-xl border p-6 transition-colors hover:bg-muted/40"> -->
+  <!--             <h3 class="pb-2 font-medium">{p.name}</h3> -->
+  <!--             <p class="text-sm leading-relaxed text-muted-foreground">{p.text}</p> -->
+  <!--           </div> -->
+  <!--         </div> -->
+  <!--       )) -->
+  <!--     } -->
+  <!--   </div> -->
+  <!-- </Section> -->
 
-    <div class="flex flex-col items-center gap-4 pt-16 text-center" data-reveal>
-      <p class="font-heading text-xl">Curious how this would feel for you?</p>
-      <a
-        href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
-        class={`${buttonVariants({ variant: "default-outline", size: "lg" })} reveal [--i:1]`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Book a free call <ArrowRightIcon />
-      </a>
-    </div>
-  </Section>
+  <!-- <Section class="bg-muted/40"> -->
+  <!--   <div class="space-y-3" > -->
+  <!--     <h2 class="font-heading text-xl font-semibold">How they work together</h2> -->
+  <!--     <p class="max-w-2xl leading-relaxed text-muted-foreground"> -->
+  <!--       Hakomi helps us find what's alive in your body right now. IFS gives us a way to be -->
+  <!--       in relationship with it. One brings you into the experience; the other helps you -->
+  <!--       stay with it kindly. [[MADE UP: describe in one more sentence how Andre actually -->
+  <!--       blends them in a session]] -->
+  <!--     </p> -->
+  <!--   </div> -->
+  <!---->
+  <!--   <ol class="relative mt-12 grid gap-10 md:grid-cols-3"> -->
+  <!--     connecting line (desktop only) -->
+  <!--     <div class="absolute top-5 right-0 left-0 hidden h-px bg-border md:block"></div> -->
+  <!--     { -->
+  <!--       flow.map((s, i) => ( -->
+  <!--         <li class="relative"  style={`--d:${i * 120}ms`}> -->
+  <!--           <span class="relative z-10 grid size-10 place-items-center rounded-full border bg-background text-xs"> -->
+  <!--             {s.n} -->
+  <!--           </span> -->
+  <!--           <h3 class="pt-4 font-medium"> -->
+  <!--             {s.title}{" "} -->
+  <!--             <span class="text-xs font-normal text-muted-foreground">· {s.method}</span> -->
+  <!--           </h3> -->
+  <!--           <p class="pt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p> -->
+  <!--         </li> -->
+  <!--       )) -->
+  <!--     } -->
+  <!--   </ol> -->
+  <!-- </Section> -->
 
-  <style>
-    .ring-in {
-      animation: ring-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
-    }
-    .label-in {
-      animation: label-in 0.6s ease-out var(--delay, 0ms) both;
-    }
-    @keyframes ring-in {
-      from {
-        opacity: 0;
-        transform: scale(0.5);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-    @keyframes label-in {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ring-in,
-      .label-in {
-        animation: none;
-      }
-    }
-  </style>
+  <!-- <Section> -->
+  <!--   <div class="mx-auto max-w-3xl space-y-6" > -->
+  <!--     <h2 class="font-heading text-xl font-semibold">Why the body</h2> -->
+  <!--     <p class="border-l-2 pl-6 font-heading text-2xl leading-snug md:text-3xl"> -->
+  <!--       Talk therapy gave many of the people I work with real insight. Somatic work is -->
+  <!--       what lets that insight finally reach the body. -->
+  <!--     </p> -->
+  <!--     <p class="leading-relaxed text-muted-foreground"> -->
+  <!--       Patterns that live in sensation, posture, and breath often can't be reasoned away, -->
+  <!--       but they can be met. -->
+  <!--     </p> -->
+  <!--   </div> -->
+  <!-- </Section> -->
+
+  <!-- <Section> -->
+  <!--   <div class="rounded-xl border bg-muted/40 p-8 md:p-12" > -->
+  <!--     <h2 class="font-heading text-xl font-semibold">Who this may not fit</h2> -->
+  <!--     <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground"> -->
+  <!--       This work isn't a substitute for emergency or psychiatric care. If you're in -->
+  <!--       crisis, or need a diagnosis or a medication review, I'll point you to someone -->
+  <!--       qualified. I'm also glad to work alongside a psychologist or psychiatrist you -->
+  <!--       already see. [[ASK ANDRE: confirm wording against his actual scope of practice]] -->
+  <!--     </p> -->
+  <!--     <div class="mt-8 grid gap-8 text-sm md:grid-cols-2"> -->
+  <!--       <div> -->
+  <!--         <p class="pb-2 font-medium">Often a good fit</p> -->
+  <!--         <ul class="space-y-1 text-muted-foreground"> -->
+  <!--           <li>– You understand your patterns but they keep running</li> -->
+  <!--           <li>– You want to go at your own pace</li> -->
+  <!--           <li>– [[MADE UP: another "good fit" line]]</li> -->
+  <!--         </ul> -->
+  <!--       </div> -->
+  <!--       <div> -->
+  <!--         <p class="pb-2 font-medium">Maybe not the right moment</p> -->
+  <!--         <ul class="space-y-1 text-muted-foreground"> -->
+  <!--           <li>– You're in acute crisis</li> -->
+  <!--           <li>– You're looking for a diagnosis or medication</li> -->
+  <!--           <li>– [[ASK ANDRE: other situations he refers out]]</li> -->
+  <!--         </ul> -->
+  <!--       </div> -->
+  <!--     </div> -->
+  <!--   </div> -->
+  <!---->
+  <!--   <div class="flex flex-col items-center gap-4 pt-16 text-center" > -->
+  <!--     <p class="font-heading text-xl">Curious how this would feel for you?</p> -->
+  <!--     <a -->
+  <!--       href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720" -->
+  <!--       class={`${buttonVariants({ variant: "default-outline", size: "lg" })} reveal [--i:1]`} -->
+  <!--       target="_blank" -->
+  <!--       rel="noopener noreferrer" -->
+  <!--     > -->
+  <!--       Book a free call <ArrowRightIcon /> -->
+  <!--     </a> -->
+  <!--   </div> -->
+  <!-- </Section> -->
+
+  <div class="wrapper mb-25 flex flex-col items-center gap-4 pt-16 text-center">
+    <p class="font-heading text-xl">Curious how this would feel for you?</p>
+    <a
+      href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
+      class={`${buttonVariants({ variant: "default-outline", size: "lg" })} reveal [--i:1]`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Book a free call <ArrowRightIcon />
+    </a>
+  </div>
 </Layout>
+
+<style>
+  .ring-in {
+    animation: ring-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+  }
+  .label-in {
+    animation: label-in 0.6s ease-out var(--delay, 0ms) both;
+  }
+  @keyframes ring-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes label-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ring-in,
+    .label-in {
+      animation: none;
+    }
+  }
+</style>

@@ -21,71 +21,71 @@ const stats = [
   { value: "02", label: "methods: Hakomi & IFS" },
 ]
 
-const principles = [
-  { title: "I listen closely", text: "I'm not here to fix you or to hurry you." },
-  { title: "We go at your pace", text: "I'll stay with you through whatever comes up." },
-  { title: "You decide", text: "You choose what we explore and when we stop." },
-]
-
-const career = [
-  {
-    years: "[[FILL]]",
-    title: "[[FILL: role]]",
-    place: "[[FILL: company]]",
-    note: "[[MADE UP: a job that looked fine from the outside]]",
-  },
-  {
-    years: "[[FILL]]",
-    title: "First Hakomi session",
-    place: "[[FILL: where]]",
-    note: "[[MADE UP: the moment something moved instead of just being understood]]",
-  },
-  {
-    years: "[[FILL]]",
-    title: "Hakomi training",
-    place: "[[FILL: school]]",
-    note: "[[FILL: one line]]",
-  },
-  {
-    years: "[[FILL]]",
-    title: "IFS training",
-    place: "[[FILL: institute]]",
-    note: "[[FILL: one line]]",
-  },
-  {
-    years: "[[FILL]]",
-    title: "Depth of Self",
-    place: "Barcelona",
-    note: "[[FILL: when the practice began]]",
-  },
-]
-
-const training = [
-  {
-    year: "[[FILL]]",
-    name: "[[FILL: Hakomi practitioner training]]",
-    school: "[[FILL]]",
-    hours: "[[FILL]]",
-  },
-  {
-    year: "[[FILL]]",
-    name: "[[FILL: IFS Level 1]]",
-    school: "[[FILL]]",
-    hours: "[[FILL]]",
-  },
-  {
-    year: "[[FILL]]",
-    name: "[[FILL: other training / supervision]]",
-    school: "[[FILL]]",
-    hours: "[[FILL]]",
-  },
-]
+// const principles = [
+//   { title: "I listen closely", text: "I'm not here to fix you or to hurry you." },
+//   { title: "We go at your pace", text: "I'll stay with you through whatever comes up." },
+//   { title: "You decide", text: "You choose what we explore and when we stop." },
+// ]
+//
+// const career = [
+//   {
+//     years: "[[FILL]]",
+//     title: "[[FILL: role]]",
+//     place: "[[FILL: company]]",
+//     note: "[[MADE UP: a job that looked fine from the outside]]",
+//   },
+//   {
+//     years: "[[FILL]]",
+//     title: "First Hakomi session",
+//     place: "[[FILL: where]]",
+//     note: "[[MADE UP: the moment something moved instead of just being understood]]",
+//   },
+//   {
+//     years: "[[FILL]]",
+//     title: "Hakomi training",
+//     place: "[[FILL: school]]",
+//     note: "[[FILL: one line]]",
+//   },
+//   {
+//     years: "[[FILL]]",
+//     title: "IFS training",
+//     place: "[[FILL: institute]]",
+//     note: "[[FILL: one line]]",
+//   },
+//   {
+//     years: "[[FILL]]",
+//     title: "Depth of Self",
+//     place: "Barcelona",
+//     note: "[[FILL: when the practice began]]",
+//   },
+// ]
+//
+// const training = [
+//   {
+//     year: "[[FILL]]",
+//     name: "[[FILL: Hakomi practitioner training]]",
+//     school: "[[FILL]]",
+//     hours: "[[FILL]]",
+//   },
+//   {
+//     year: "[[FILL]]",
+//     name: "[[FILL: IFS Level 1]]",
+//     school: "[[FILL]]",
+//     hours: "[[FILL]]",
+//   },
+//   {
+//     year: "[[FILL]]",
+//     name: "[[FILL: other training / supervision]]",
+//     school: "[[FILL]]",
+//     hours: "[[FILL]]",
+//   },
+// ]
 ---
 
 <Layout pageTitle="About Andre Frank - Depth of Self">
   <Section>
     <div class="grid items-center gap-12 md:grid-cols-[2fr_3fr]">
-      <div class="relative" data-reveal>
+      <div class="relative" >
         <div
           class="absolute -right-4 -bottom-4 hidden h-full w-full rounded-2xl border border-foreground/15 md:block"
         >
@@ -99,7 +99,7 @@ const training = [
         />
       </div>
 
-      <div class="space-y-6" data-reveal style="--d:120ms">
+      <div class="space-y-6"  style="--d:120ms">
         <Eyebrow>About Me</Eyebrow>
         <h1 class="reveal font-heading text-3xl font-semibold [--i:0] md:text-5xl">
           Hi, I'm Andre
@@ -131,7 +131,7 @@ const training = [
     <div class="grid gap-6 text-center sm:grid-cols-3">
       {
         stats.map((s, i) => (
-          <div data-reveal style={`--d:${i * 100}ms`}>
+          <div  style={`--d:${i * 100}ms`}>
             <p class="font-heading text-3xl font-semibold">{s.value}</p>
             <p class="pt-1 text-xs tracking-widest text-muted-foreground uppercase">
               {s.label}
@@ -143,7 +143,7 @@ const training = [
   </Section>
 
   <Section>
-    <div class="mx-auto max-w-3xl space-y-6 text-center" data-reveal>
+    <div class="mx-auto max-w-3xl space-y-6 text-center" >
       <p class="text-xs font-medium tracking-widest text-foreground/60 uppercase">
         Why I do this work
       </p>
@@ -158,101 +158,109 @@ const training = [
     </div>
   </Section>
 
-  <!-- Working with me -->
-  <Section>
-    <h2 class="pb-10 font-heading text-xl font-semibold" data-reveal>Working with me</h2>
-    <div class="grid gap-6 md:grid-cols-3">
-      {
-        principles.map((p, i) => (
-          <div data-reveal style={`--d:${i * 100}ms`}>
-            <div class="h-full rounded-xl border p-6 transition-colors hover:bg-muted/40">
-              <span class="text-xs text-muted-foreground">0{i + 1}</span>
-              <h3 class="pt-3 font-medium">{p.title}</h3>
-              <p class="pt-2 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </Section>
+  <!-- <Section> -->
+  <!--   <h2 class="pb-10 font-heading text-xl font-semibold" >Working with me</h2> -->
+  <!--   <div class="grid gap-6 md:grid-cols-3"> -->
+  <!--     { -->
+  <!--       principles.map((p, i) => ( -->
+  <!--         <div  style={`--d:${i * 100}ms`}> -->
+  <!--           <div class="h-full rounded-xl border p-6 transition-colors hover:bg-muted/40"> -->
+  <!--             <span class="text-xs text-muted-foreground">0{i + 1}</span> -->
+  <!--             <h3 class="pt-3 font-medium">{p.title}</h3> -->
+  <!--             <p class="pt-2 text-sm leading-relaxed text-muted-foreground">{p.text}</p> -->
+  <!--           </div> -->
+  <!--         </div> -->
+  <!--       )) -->
+  <!--     } -->
+  <!--   </div> -->
+  <!-- </Section> -->
 
-  <!-- Career timeline -->
-  <Section class="bg-muted/40">
-    <h2 class="pb-12 font-heading text-xl font-semibold" data-reveal>The path here</h2>
-    <ol class="relative ml-2 space-y-12 border-l pl-8">
-      {
-        career.map((c, i) => (
-          <li class="relative" data-reveal style={`--d:${i * 80}ms`}>
-            {/* marker: nudge -left-[..] if it's off the line in your layout */}
-            <span class="absolute top-1 -left-[41px] size-5 rounded-full border bg-background ring-4 ring-muted" />
-            <div class="flex gap-5">
-              <div class="grid size-16 shrink-0 place-items-center rounded-lg border border-dashed text-[10px] text-muted-foreground">
-                logo / photo
-              </div>
-              <div>
-                <p class="text-xs tracking-widest text-muted-foreground uppercase">
-                  {c.years}
-                </p>
-                <h3 class="pt-1 font-medium">{c.title}</h3>
-                <p class="text-sm text-muted-foreground">{c.place}</p>
-                <p class="max-w-xl pt-2 text-sm leading-relaxed text-muted-foreground">
-                  {c.note}
-                </p>
-              </div>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </Section>
+  <!-- <Section class="bg-muted/40"> -->
+  <!--   <h2 class="pb-12 font-heading text-xl font-semibold" >The path here</h2> -->
+  <!--   <ol class="relative ml-2 space-y-12 border-l pl-8"> -->
+  <!--     { -->
+  <!--       career.map((c, i) => ( -->
+  <!--         <li class="relative"  style={`--d:${i * 80}ms`}> -->
+  <!--           {/* marker: nudge -left-[..] if it's off the line in your layout */} -->
+  <!--           <span class="absolute top-1 -left-[41px] size-5 rounded-full border bg-background ring-4 ring-muted" /> -->
+  <!--           <div class="flex gap-5"> -->
+  <!--             <div class="grid size-16 shrink-0 place-items-center rounded-lg border border-dashed text-[10px] text-muted-foreground"> -->
+  <!--               logo / photo -->
+  <!--             </div> -->
+  <!--             <div> -->
+  <!--               <p class="text-xs tracking-widest text-muted-foreground uppercase"> -->
+  <!--                 {c.years} -->
+  <!--               </p> -->
+  <!--               <h3 class="pt-1 font-medium">{c.title}</h3> -->
+  <!--               <p class="text-sm text-muted-foreground">{c.place}</p> -->
+  <!--               <p class="max-w-xl pt-2 text-sm leading-relaxed text-muted-foreground"> -->
+  <!--                 {c.note} -->
+  <!--               </p> -->
+  <!--             </div> -->
+  <!--           </div> -->
+  <!--         </li> -->
+  <!--       )) -->
+  <!--     } -->
+  <!--   </ol> -->
+  <!-- </Section> -->
 
-  <!-- Training (table-style layout, different from the timeline) -->
-  <Section>
-    <h2 class="pb-8 font-heading text-xl font-semibold" data-reveal>Training</h2>
-    <div class="divide-y border-y" data-reveal>
-      <div
-        class="hidden grid-cols-[6rem_1fr_1fr_6rem] gap-4 py-3 text-xs tracking-widest text-muted-foreground uppercase sm:grid"
-      >
-        <span>Year</span><span>Training</span><span>School</span><span>Hours</span>
-      </div>
-      {
-        training.map((t) => (
-          <div class="grid gap-1 py-4 text-sm transition-colors hover:bg-muted/40 sm:grid-cols-[6rem_1fr_1fr_6rem] sm:gap-4">
-            <span class="text-muted-foreground">{t.year}</span>
-            <span class="font-medium">{t.name}</span>
-            <span class="text-muted-foreground">{t.school}</span>
-            <span class="text-muted-foreground">{t.hours}</span>
-          </div>
-        ))
-      }
-    </div>
-  </Section>
+  <!-- <Section> -->
+  <!--   <h2 class="pb-8 font-heading text-xl font-semibold" >Training</h2> -->
+  <!--   <div class="divide-y border-y" > -->
+  <!--     <div -->
+  <!--       class="hidden grid-cols-[6rem_1fr_1fr_6rem] gap-4 py-3 text-xs tracking-widest text-muted-foreground uppercase sm:grid" -->
+  <!--     > -->
+  <!--       <span>Year</span><span>Training</span><span>School</span><span>Hours</span> -->
+  <!--     </div> -->
+  <!--     { -->
+  <!--       training.map((t) => ( -->
+  <!--         <div class="grid gap-1 py-4 text-sm transition-colors hover:bg-muted/40 sm:grid-cols-[6rem_1fr_1fr_6rem] sm:gap-4"> -->
+  <!--           <span class="text-muted-foreground">{t.year}</span> -->
+  <!--           <span class="font-medium">{t.name}</span> -->
+  <!--           <span class="text-muted-foreground">{t.school}</span> -->
+  <!--           <span class="text-muted-foreground">{t.hours}</span> -->
+  <!--         </div> -->
+  <!--       )) -->
+  <!--     } -->
+  <!--   </div> -->
+  <!-- </Section> -->
 
-  <!-- Outside the room -->
-  <Section>
-    <h2 class="pb-8 font-heading text-xl font-semibold" data-reveal>Outside the room</h2>
-    <div class="grid gap-4 sm:grid-cols-3">
-      {
-        [0, 1, 2].map((i) => (
-          <div data-reveal style={`--d:${i * 100}ms`}>
-            <div class="grid aspect-square place-items-center rounded-xl border border-dashed p-4 text-center text-xs text-muted-foreground">
-              [[FILL: photo + one-line caption, e.g. where he walks, what he reads]]
-            </div>
-          </div>
-        ))
-      }
-    </div>
+  <!-- <Section> -->
+  <!--   <h2 class="pb-8 font-heading text-xl font-semibold" >Outside the room</h2> -->
+  <!--   <div class="grid gap-4 sm:grid-cols-3"> -->
+  <!--     { -->
+  <!--       [0, 1, 2].map((i) => ( -->
+  <!--         <div  style={`--d:${i * 100}ms`}> -->
+  <!--           <div class="grid aspect-square place-items-center rounded-xl border border-dashed p-4 text-center text-xs text-muted-foreground"> -->
+  <!--             [[FILL: photo + one-line caption, e.g. where he walks, what he reads]] -->
+  <!--           </div> -->
+  <!--         </div> -->
+  <!--       )) -->
+  <!--     } -->
+  <!--   </div> -->
+  <!---->
+  <!--   <div class="flex flex-col items-center gap-4 pt-20 text-center" > -->
+  <!--     <p class="font-heading text-xl">If this resonates, let's talk.</p> -->
+  <!--     <a -->
+  <!--       href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720" -->
+  <!--       class={`${buttonVariants({ variant: "default-outline", size: "lg" })} reveal [--i:1]`} -->
+  <!--       target="_blank" -->
+  <!--       rel="noopener noreferrer" -->
+  <!--     > -->
+  <!--       Book a free call <ArrowRightIcon /> -->
+  <!--     </a> -->
+  <!--   </div> -->
+  <!-- </Section> -->
 
-    <div class="flex flex-col items-center gap-4 pt-20 text-center" data-reveal>
-      <p class="font-heading text-xl">If this resonates, let's talk.</p>
-      <a
-        href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
-        class={`${buttonVariants({ variant: "default-outline", size: "lg" })} reveal [--i:1]`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Book a free call <ArrowRightIcon />
-      </a>
-    </div>
-  </Section>
+  <div class="flex wrapper mb-25 flex-col items-center gap-4 pt-20 text-center" >
+    <p class="font-heading text-xl">If this resonates, let's talk.</p>
+    <a
+      href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
+      class={`${buttonVariants({ variant: "default-outline", size: "lg" })} reveal [--i:1]`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Book a free call <ArrowRightIcon />
+    </a>
+  </div>
 </Layout>
