@@ -8,28 +8,36 @@ import Eyebrow from "@/components/shared/Eyebrow.astro"
 
 <header>
   <div
-    class="relative wrapper flex flex-col items-center justify-between gap-8 py-15 md:flex-row"
+    class="relative wrapper grid items-center justify-between gap-16 py-15 md:grid-cols-[3fr_2fr]"
   >
     <Image
       src={DS_Watermark}
       alt=""
-      class="reveal pointer-events-none absolute top-1/2 -left-20 -z-10 h-[90%] w-auto max-w-none -translate-y-1/2 opacity-12 [--i:0] md:-left-40"
+      class="reveal pointer-events-none absolute top-1/2 -left-20 -z-10 hidden h-[86%] w-auto max-w-none -translate-y-1/2 opacity-12 [--i:0] md:-left-40 md:block"
     />
     <div class="flex flex-col items-start gap-6">
-      <Eyebrow>Barcelona • Online + In Person</Eyebrow>
+      <!-- <Eyebrow>Barcelona • Online + In Person</Eyebrow> -->
+      <Eyebrow>Andre Frank · Somatic depth work</Eyebrow>
       <div class="flex flex-col gap-4">
-        <h1
-          class="reveal font-heading text-5xl font-bold text-balance [--i:0] md:text-7xl"
-        >
-          You don't need to be <span
+        <h1 class="reveal font-heading text-4xl font-bold [--i:0] md:text-5xl">
+          I help you go beneath the story and into the <span
             class="bg-[linear-gradient(to_top,#4b149680,#4b149610)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1"
           >
-            fixed
+            body
           </span>.
         </h1>
-        <h2 class="reveal font-heading text-4xl italic [--i:2] md:text-6xl">
-          You need to be met.
-        </h2>
+        <!-- <h1 -->
+        <!--   class="reveal font-heading text-5xl font-bold text-balance [--i:0] md:text-7xl" -->
+        <!-- > -->
+        <!--   You don't need to be <span -->
+        <!--     class="bg-[linear-gradient(to_top,#4b149680,#4b149610)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1" -->
+        <!--   > -->
+        <!--     fixed -->
+        <!--   </span>. -->
+        <!-- </h1> -->
+        <!-- <h2 class="reveal font-heading text-4xl italic [--i:2] md:text-6xl"> -->
+        <!--   You need to be met. -->
+        <!-- </h2> -->
       </div>
       <p class="reveal text-lg [--i:1]">
         Somatic depth work for people carrying anxiety, burnout, or patterns that won't
@@ -44,8 +52,7 @@ import Eyebrow from "@/components/shared/Eyebrow.astro"
         Book a free call
       </a>
     </div>
-
-    <div class="reveal relative flex [--i:2]">
+    <div class="reveal relative order-first flex [--i:2] md:order-none">
       <div class="px-7">
         <div class="relative">
           <div
