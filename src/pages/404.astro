@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/main.astro"
+import { buttonVariants } from "@/components/ui/button"
+---
+
+<Layout title="Page not found | Depth of Self" bare>
+  <section class="wrapper flex min-h-[80svh] flex-col items-center justify-center">
+    <p class="reveal text-7xl font-semibold text-primary/20 [--i:0] md:text-9xl">404</p>
+    <h1 class="reveal mt-4 text-2xl font-medium [--i:1] md:text-3xl">
+      This page doesn't exist
+    </h1>
+    <p class="reveal mt-3 max-w-md text-foreground/70 [--i:2]">
+      The link may be broken, or the page may have moved.
+    </p>
+    <a href="/" class:list={["reveal mt-6 [--i:3]", buttonVariants({ size: "lg" })]}>
+      Back to home
+    </a>
+  </section>
+</Layout>
