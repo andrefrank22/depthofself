@@ -8,21 +8,25 @@ import AndreFrank from "@/assets/andre-hero.jpeg"
 
 <Section>
   <div class="grid items-center gap-12 md:grid-cols-[2fr_3fr]">
-    <div class="relative">
-      <div
-        class="absolute -right-4 -bottom-4 size-full rounded-2xl border border-foreground/15"
-      >
+    <div class="pr-4 pb-4">
+      <div class="relative">
+        <div
+          class="absolute -right-4 -bottom-4 size-full rounded-2xl border border-foreground/35"
+        >
+        </div>
+        <Image
+          src={AndreFrank}
+          alt="Andre Frank"
+          width={800}
+          height={1000}
+          class="relative w-full rounded-2xl"
+        />
       </div>
-      <Image
-        src={AndreFrank}
-        alt="Andre Frank"
-        width={800}
-        height={1000}
-        class="relative w-full rounded-2xl"
-      />
     </div>
-    <div class="space-y-4">
-      <SectionTitle>Hi, I’m <em>Andre Frank</em></SectionTitle>
+    <div class="space-y-6">
+      <div>
+        <SectionTitle>Hi, I’m <em>Andre</em></SectionTitle>
+      </div>
       <p class="text-lg">
         I'm a Hakomi and IFS practitioner in Barcelona. [[MADE UP: Trained in Hakomi since
         2018 and in IFS since 2020.]] I came to this work after years of looking for

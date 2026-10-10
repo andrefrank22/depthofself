@@ -1,0 +1,98 @@
+---
+import Section from "@/components/shared/Section.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { ArrowRightIcon } from "lucide-react"
+---
+
+<Section>
+  <div class="m-auto grid items-center gap-12 md:grid-cols-2">
+    <div>
+      <form
+        id="contact-form"
+        method="POST"
+        action="/api/contact"
+        class="relative scroll-mt-40 space-y-5 rounded-2xl border bg-background/80 p-6 sm:p-8"
+      >
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="space-y-2">
+            <label for="name" class="text-sm font-medium">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              autocomplete="given-name"
+              class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+            />
+          </div>
+          <div class="space-y-2">
+            <label for="email" class="text-sm font-medium">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="message" class="text-sm font-medium"
+            >What would you like to talk about?</label
+          >
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            placeholder="Whatever feels right to share."
+            class="w-full resize-y rounded-lg border bg-background px-4 py-3 text-sm transition outline-none placeholder:text-muted-foreground/70 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+          ></textarea>
+        </div>
+
+        <!-- Honeypot -->
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+          <label
+            >Company <input
+              type="text"
+              name="company"
+              tabindex="-1"
+              autocomplete="off"
+            /></label
+          >
+        </div>
+
+        <label
+          class="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground"
+        >
+          <input
+            type="checkbox"
+            name="consent"
+            required
+            class="mt-0.5 size-4 shrink-0 accent-primary"
+          />
+          <span>
+            I agree that Andre may use these details to reply to me. See the {" "}
+            <a href="/privacy" class="underline underline-offset-2">privacy policy</a>.
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          class={buttonVariants({ variant: "default-outline", size: "lg" })}
+        >
+          Send message <ArrowRightIcon />
+        </button>
+      </form>
+    </div>
+    <div class="space-y-4 font-heading italic">
+      <p class="text-xl leading-relaxed text-foreground/80">
+        "Transformation occurs when formative core beliefs, activated along with their
+        deeply ingrained and complex, original experiential patterns"
+      </p>
+      <p class="text-right text-sm text-foreground/60">- Halko Weiss</p>
+    </div>
+  </div>
+</Section>

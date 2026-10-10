@@ -5,10 +5,12 @@ import CtaLink from "@/components/shared/CtaLink.astro"
 ---
 
 <Section class="border-y bg-chart-1/20">
-  <div class="grid gap-8 md:grid-cols-[4fr_5fr]">
-    <div class="flex flex-col justify-center border-r-foreground/10 pr-8 md:border-r">
+  <div class="grid gap-6 md:grid-cols-[4fr_5fr] md:gap-8">
+    <div class="flex flex-col justify-center border-r-foreground/10 md:border-r md:pr-8">
       <SectionTitle>Two methods, <em>one root</em></SectionTitle>
-      <CtaLink href={"/approach"}>How the work works</CtaLink>
+      <div class="hidden md:block">
+        <CtaLink href={"/approach"}>How the work works</CtaLink>
+      </div>
     </div>
     <div class="max-w-prose space-y-4 text-lg">
       <p>
@@ -22,6 +24,9 @@ import CtaLink from "@/components/shared/CtaLink.astro"
         directly, which is where they can actually change. Insight helps. This is how it
         reaches the body.
       </p>
+      <div class="mt-6 block md:hidden">
+        <CtaLink href={"/approach"}>How the work works</CtaLink>
+      </div>
     </div>
   </div>
 </Section>

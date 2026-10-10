@@ -1,0 +1,26 @@
+---
+import Section from "@/components/shared/Section.astro"
+
+const principles = [
+  { title: "I listen closely", text: "I'm not here to fix you or to hurry you." },
+  { title: "We go at your pace", text: "I'll stay with you through whatever comes up." },
+  { title: "You decide", text: "You choose what we explore and when we stop." },
+]
+---
+
+<Section>
+  <h2 class="pb-10 font-heading text-xl font-semibold">Working with me</h2>
+  <div class="grid gap-6 md:grid-cols-3">
+    {
+      principles.map((p, i) => (
+        <div style={`--d:${i * 100}ms`}>
+          <div class="h-full rounded-xl border p-6 transition-colors hover:bg-muted/40">
+            <span class="text-xs text-muted-foreground">0{i + 1}</span>
+            <h3 class="pt-3 font-medium">{p.title}</h3>
+            <p class="pt-2 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</Section>

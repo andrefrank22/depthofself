@@ -1,0 +1,55 @@
+---
+import Section from "@/components/shared/Section.astro"
+
+const flow = [
+  {
+    n: "01",
+    title: "Notice",
+    method: "Hakomi",
+    text: "We slow down and find what's alive right now: a tightness, a breath, a feeling.",
+  },
+  {
+    n: "02",
+    title: "Meet",
+    method: "IFS",
+    text: "We get to know the part behind it, with curiosity instead of a plan to change it.",
+  },
+  {
+    n: "03",
+    title: "Stay",
+    method: "Both",
+    text: "You stay with the experience kindly, at your pace, until something shifts or settles.",
+  },
+]
+---
+
+<Section class="bg-muted/40">
+  <div class="space-y-3">
+    <h2 class="font-heading text-xl font-semibold">How they work together</h2>
+    <p class="max-w-2xl leading-relaxed text-muted-foreground">
+      Hakomi helps us find what's alive in your body right now. IFS gives us a way to be
+      in relationship with it. One brings you into the experience; the other helps you
+      stay with it kindly. [[MADE UP: describe in one more sentence how Andre actually
+      blends them in a session]]
+    </p>
+  </div>
+
+  <ol class="relative mt-12 grid gap-10 md:grid-cols-3">
+    connecting line (desktop only)
+    <div class="absolute top-5 right-0 left-0 hidden h-px bg-border md:block"></div>
+    {
+      flow.map((s, i) => (
+        <li class="relative" style={`--d:${i * 120}ms`}>
+          <span class="relative z-10 grid size-10 place-items-center rounded-full border bg-background text-xs">
+            {s.n}
+          </span>
+          <h3 class="pt-4 font-medium">
+            {s.title}{" "}
+            <span class="text-xs font-normal text-muted-foreground">· {s.method}</span>
+          </h3>
+          <p class="pt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

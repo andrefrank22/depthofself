@@ -1,0 +1,134 @@
+---
+import Section from "@/components/shared/Section.astro"
+import Eyebrow from "@/components/shared/Eyebrow.astro"
+---
+
+<Section class="pb-12">
+  <div class="grid gap-15">
+    <div class="grid min-h-[60svh] items-center gap-12 md:grid-cols-[3fr_2fr] md:gap-16">
+      <div class="space-y-6">
+        <Eyebrow>Contact Me</Eyebrow>
+        <h1
+          class="reveal font-heading text-4xl font-semibold text-balance [--i:1] md:text-5xl"
+        >
+          Get in touch
+        </h1>
+        <div class="reveal max-w-xl space-y-6 text-foreground/80 [--i:2]">
+          <p class="leading-relaxed text-pretty">
+            Curious about the process or ready to begin? I'd love to hear from you. You
+            may find quick answers in the
+            <a class="font-medium text-primary hover:underline" href="#faq"> FAQ</a>, or
+            reach out whichever way feels easiest.
+          </p>
+
+          <dl class="grid gap-5 border-l-2 border-foreground/20 pl-4 sm:grid-cols-2">
+            <div>
+              <dt class="text-sm text-foreground/60">Email</dt>
+              <dd>
+                <a
+                  class="font-medium text-primary hover:underline"
+                  href="mailto:hello@depthofself.com"
+                >
+                  hello@depthofself.com
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm text-foreground/60">Message</dt>
+              <dd>
+                <a class="font-medium text-primary hover:underline" href="#contact-form">
+                  Use the secure form below
+                </a>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="text-sm text-foreground/60">I reply within 2 working days.</p>
+        </div>
+      </div>
+      <div
+        class="reveal [container-type:inline-size] relative aspect-[2/1] w-full max-w-sm [--i:1]"
+      >
+        <div
+          class="orb -left-1 border border-foreground/10 bg-primary/5 [animation-name:meet-left]"
+        >
+        </div>
+        <div
+          class="orb -right-1 border border-foreground/10 bg-primary/5 [animation-name:meet-right]"
+        >
+        </div>
+
+        <div class="absolute inset-0 grid place-items-center">
+          <span
+            class="symbol glyph h-3 w-3 rounded-full bg-primary/10 [animation-name:glyph-left]"
+          ></span>
+          <span
+            class="symbol glyph h-3 w-3 rounded-full border border-foreground/15 [animation-name:glyph-right]"
+          ></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .orb {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    animation-duration: 3s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+  }
+  @keyframes meet-left {
+    to {
+      transform: translateX(40%);
+    }
+  }
+  @keyframes meet-right {
+    to {
+      transform: translateX(-40%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb {
+      animation: none;
+      transform: translateX(20%);
+    }
+    .orb.right-0 {
+      transform: translateX(-20%);
+    }
+  }
+  .glyph {
+    grid-area: 1 / 1;
+    animation-duration: 3s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+  @keyframes glyph-left {
+    from {
+      transform: translateX(calc(-25cqw - 2.25rem));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes glyph-right {
+    from {
+      transform: translateX(calc(25cqw + 2.25rem));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glyph {
+      animation: none;
+    }
+  }
+</style>

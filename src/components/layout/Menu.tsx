@@ -15,9 +15,9 @@ export const Menu = () => {
     <Sheet>
       <SheetTrigger
         render={
-          <Button variant="outline" size="icon-lg">
-            <MenuIcon />
-          </Button>
+          <button className="flex h-10 w-8 items-center justify-center text-primary">
+            <MenuIcon size={30} />
+          </button>
         }
       />
       <SheetContent>

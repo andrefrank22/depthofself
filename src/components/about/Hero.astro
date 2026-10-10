@@ -1,0 +1,59 @@
+---
+import Section from "@/components/shared/Section.astro"
+import Eyebrow from "@/components/shared/Eyebrow.astro"
+import { Image } from "astro:assets"
+import AndreFrank from "@/assets/andre-hero.jpeg"
+
+const facts = [
+  { label: "Based in", value: "Barcelona, Spain" },
+  { label: "Sessions", value: "Online - In person" },
+  { label: "Languages", value: "English, Spanish" },
+]
+---
+
+<Section class="">
+  <div class="grid min-h-[60svh] items-center gap-12 md:grid-cols-[2fr_3fr]">
+    <div class="reveal pr-4 pb-4 [--i:1]">
+      <div class="relative">
+        <div
+          class="absolute -right-4 -bottom-4 -z-1 hidden h-full w-full rounded-2xl border border-foreground/15 md:block"
+        >
+        </div>
+        <Image
+          src={AndreFrank}
+          alt="Andre Frank"
+          width={800}
+          height={1000}
+          class="w-full rounded-2xl object-cover"
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <div class="space-y-6" style="--d:120ms">
+      <Eyebrow>About Me</Eyebrow>
+      <h1 class="reveal font-heading text-3xl font-semibold [--i:1] md:text-5xl">
+        Hi, I'm Andre
+      </h1>
+      <p class="reveal leading-relaxed text-muted-foreground [--i:2]">
+        For years I looked for a method that could reach the places insight alone
+        couldn't. I understood my patterns and they kept running me. [[MADE UP: I was
+        working in a job that looked fine from the outside while carrying a lot I couldn't
+        name. A friend suggested a Hakomi session, and for the first time I felt something
+        move instead of just understanding it.]]
+      </p>
+      <dl class="reveal grid gap-4 border-t pt-6 text-sm [--i:3] sm:grid-cols-3">
+        {
+          facts.map((f) => (
+            <div>
+              <dt class="text-xs tracking-widest text-muted-foreground uppercase">
+                {f.label}
+              </dt>
+              <dd class="pt-1">{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</Section>

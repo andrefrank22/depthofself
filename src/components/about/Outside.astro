@@ -1,0 +1,32 @@
+---
+import Section from "@/components/shared/Section.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { ArrowRightIcon } from "lucide-react"
+---
+
+<Section>
+  <h2 class="pb-8 font-heading text-xl font-semibold">Outside the room</h2>
+  <div class="grid gap-4 sm:grid-cols-3">
+    {
+      [0, 1, 2].map((i) => (
+        <div style={`--d:${i * 100}ms`}>
+          <div class="grid aspect-square place-items-center rounded-xl border border-dashed p-4 text-center text-xs text-muted-foreground">
+            [[FILL: photo + one-line caption, e.g. where he walks, what he reads]]
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="flex flex-col items-center gap-4 pt-20 text-center">
+    <p class="font-heading text-xl">If this resonates, let's talk.</p>
+    <a
+      href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
+      class={`${buttonVariants({ variant: "default-outline", size: "lg" })} reveal [--i:1]`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Book a free call <ArrowRightIcon />
+    </a>
+  </div>
+</Section>

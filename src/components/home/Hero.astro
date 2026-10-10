@@ -1,4 +1,5 @@
 ---
+import Section from "@/components/shared/Section.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { Image } from "astro:assets"
 import AndreFrank from "@/assets/andre-hero.jpeg"
@@ -6,74 +7,57 @@ import DS_Watermark from "@/assets/DepthofSelf_mask.svg"
 import Eyebrow from "@/components/shared/Eyebrow.astro"
 ---
 
-<header>
-  <div
-    class="relative wrapper grid items-center justify-between gap-16 py-15 md:grid-cols-[3fr_2fr]"
-  >
+<Section>
+  <header class="relative grid min-h-[60svh] items-center gap-12 md:grid-cols-[3fr_2fr]">
     <Image
       src={DS_Watermark}
       alt=""
-      class="reveal pointer-events-none absolute top-1/2 -left-20 -z-10 hidden h-[86%] w-auto max-w-none -translate-y-1/2 opacity-12 [--i:0] md:-left-40 md:block"
+      class="reveal pointer-events-none absolute top-1/2 -left-20 -z-10 hidden h-[100%] w-auto max-w-none -translate-y-1/2 opacity-12 [--i:0] md:-left-40 md:block"
       loading="eager"
     />
     <div class="flex flex-col items-start gap-6">
-      <!-- <Eyebrow>Barcelona • Online + In Person</Eyebrow> -->
       <Eyebrow>Andre Frank · Somatic depth work</Eyebrow>
       <div class="flex flex-col gap-4">
-        <h1 class="reveal font-heading text-4xl font-bold [--i:0] md:text-5xl">
+        <h1 class="reveal font-heading text-4xl font-bold [--i:1] md:text-5xl">
           I help you go beneath the story and into the <span
             class="bg-[linear-gradient(to_top,#4b149680,#4b149610)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1"
           >
             body
           </span>.
         </h1>
-        <!-- <h1 -->
-        <!--   class="reveal font-heading text-5xl font-bold text-balance [--i:0] md:text-7xl" -->
-        <!-- > -->
-        <!--   You don't need to be <span -->
-        <!--     class="bg-[linear-gradient(to_top,#4b149680,#4b149610)] bg-[length:100%_35%] bg-[position:0_74%] bg-no-repeat px-1" -->
-        <!--   > -->
-        <!--     fixed -->
-        <!--   </span>. -->
-        <!-- </h1> -->
-        <!-- <h2 class="reveal font-heading text-4xl italic [--i:2] md:text-6xl"> -->
-        <!--   You need to be met. -->
-        <!-- </h2> -->
       </div>
-      <p class="reveal text-lg [--i:1]">
+      <p class="reveal text-lg [--i:2]">
         Somatic depth work for people carrying anxiety, burnout, or patterns that won't
         shift, no matter how well they understand them.
       </p>
       <a
         href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
-        class={`${buttonVariants({ size: "lg" })} reveal [--i:1]`}
+        class={`${buttonVariants({ size: "lg" })} reveal [--i:3]`}
         target="_blank"
         rel="noopener noreferrer"
       >
         Book a free call
       </a>
     </div>
-    <div class="reveal relative order-first flex [--i:2] md:order-none">
-      <div class="px-7">
-        <div class="relative">
-          <div
-            class="absolute -top-4 -left-4 -z-1 size-full rounded-2xl border border-foreground/15"
-          >
-          </div>
-          <div
-            class="absolute -right-4 -bottom-4 -z-1 size-full rounded-2xl border border-foreground/15"
-          >
-          </div>
-          <Image
-            src={AndreFrank}
-            alt="Cozy armchair with a blanket, plant, and notebook"
-            width={800}
-            height={1000}
-            class="rounded-2xl"
-            priority
-          />
+    <div class="reveal relative order-first flex p-4 [--i:1] md:order-none">
+      <div class="relative">
+        <div
+          class="absolute -top-4 -left-4 -z-1 size-full rounded-2xl border border-foreground/35"
+        >
         </div>
+        <div
+          class="absolute -right-4 -bottom-4 -z-1 size-full rounded-2xl border border-foreground/35"
+        >
+        </div>
+        <Image
+          src={AndreFrank}
+          alt="Cozy armchair with a blanket, plant, and notebook"
+          width={800}
+          height={1000}
+          class="rounded-2xl"
+          priority
+        />
       </div>
     </div>
-  </div>
-</header>
+  </header>
+</Section>

@@ -24,7 +24,11 @@ const steps = [
 
 <Section>
   <div class="flex flex-col items-center gap-12">
-    <SectionTitle>What a session <em>feels like</em></SectionTitle>
+    <div class="mb-5 text-center md:mb-2">
+      <SectionTitle
+        >What a session <br class="md:hidden" /> <em>feels like</em></SectionTitle
+      >
+    </div>
     <ol class="grid gap-10 md:grid-cols-4">
       {
         steps.map((step, i) => (
@@ -39,7 +43,7 @@ const steps = [
         ))
       }
     </ol>
-    <div class="max-w-2xl text-center">
+    <div class="mt-12 max-w-2xl text-center md:mt-0">
       <p class="font-heading text-2xl text-foreground/60 italic">
         "This is gentle work. You stay in control, you can pause or stop at any moment,
         and you don't need to relive painful memories for it to work."

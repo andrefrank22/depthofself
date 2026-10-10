@@ -1,0 +1,64 @@
+---
+import Section from "@/components/shared/Section.astro"
+
+const career = [
+  {
+    years: "[[FILL]]",
+    title: "[[FILL: role]]",
+    place: "[[FILL: company]]",
+    note: "[[MADE UP: a job that looked fine from the outside]]",
+  },
+  {
+    years: "[[FILL]]",
+    title: "First Hakomi session",
+    place: "[[FILL: where]]",
+    note: "[[MADE UP: the moment something moved instead of just being understood]]",
+  },
+  {
+    years: "[[FILL]]",
+    title: "Hakomi training",
+    place: "[[FILL: school]]",
+    note: "[[FILL: one line]]",
+  },
+  {
+    years: "[[FILL]]",
+    title: "IFS training",
+    place: "[[FILL: institute]]",
+    note: "[[FILL: one line]]",
+  },
+  {
+    years: "[[FILL]]",
+    title: "Depth of Self",
+    place: "Barcelona",
+    note: "[[FILL: when the practice began]]",
+  },
+]
+---
+
+<Section class="bg-muted/40">
+  <h2 class="pb-12 font-heading text-xl font-semibold">The path here</h2>
+  <ol class="relative ml-2 space-y-12 border-l pl-8">
+    {
+      career.map((c, i) => (
+        <li class="relative" style={`--d:${i * 80}ms`}>
+          <span class="absolute top-1 -left-[41px] size-5 rounded-full border bg-background ring-4 ring-muted" />
+          <div class="flex gap-5">
+            <div class="grid size-16 shrink-0 place-items-center rounded-lg border border-dashed text-[10px] text-muted-foreground">
+              logo / photo
+            </div>
+            <div>
+              <p class="text-xs tracking-widest text-muted-foreground uppercase">
+                {c.years}
+              </p>
+              <h3 class="pt-1 font-medium">{c.title}</h3>
+              <p class="text-sm text-muted-foreground">{c.place}</p>
+              <p class="max-w-xl pt-2 text-sm leading-relaxed text-muted-foreground">
+                {c.note}
+              </p>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

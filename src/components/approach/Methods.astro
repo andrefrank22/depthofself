@@ -1,0 +1,90 @@
+---
+// "(Hakomi) relies on a form of body-based mindfulness as a primary tool to explore the implicit
+// beliefs that organize life experiences and address attachment injuries that shape our emotional
+// realities. While people are adept at using words to dissemble, the body is far more direct in
+// communicating our inner states to those who are willing to listen. Through the way we move and
+// hold ourselves, we reveal the internalized working models of the world and self that are
+// unconsciously encoded in our brains, which govern our behaviour, perceptions, and feelings"
+//
+// - Rob Fisher
+
+import Section from "@/components/shared/Section.astro"
+
+const hakomiPrinciples = [
+  "Mindfulness",
+  "Nonviolence",
+  "Organicity",
+  "Mind–body holism",
+  "Unity",
+]
+const selfQualities = [
+  "Calm",
+  "Curiosity",
+  "Compassion",
+  "Clarity",
+  "Confidence",
+  "Courage",
+  "Creativity",
+  "Connectedness",
+]
+---
+
+<Section>
+  <div class="grid gap-8 md:grid-cols-2">
+    <div class="">
+      <article class="h-full space-y-4 rounded-xl border bg-background p-8">
+        <p class="text-xs tracking-widest text-muted-foreground uppercase">
+          Body & Presence
+        </p>
+        <h2 class="font-heading text-xl font-semibold">Hakomi</h2>
+        <p class="leading-relaxed text-muted-foreground">
+          Hakomi is a mindfulness-based, body-centred method developed by Ron Kurtz.
+          Instead of analysing a problem, we slow down and notice what's happening in the
+          present moment: a tightness, a breath, a feeling, a thought.
+        </p>
+        <p class="leading-relaxed text-muted-foreground">
+          What shows up often points to what Hakomi calls core material: the deeply held
+          beliefs and early experiences that quietly shape how you see yourself and the
+          world. When we meet it gently and directly, it can begin to change.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          {
+            hakomiPrinciples.map((p) => (
+              <span class="rounded-full border px-3 py-1 text-xs text-muted-foreground">
+                {p}
+              </span>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+
+    <div style="--d:120ms">
+      <article class="h-full space-y-4 rounded-xl border bg-background p-8">
+        <p class="text-xs tracking-widest text-muted-foreground uppercase">
+          Mind & Multiplicity
+        </p>
+        <h2 class="font-heading text-xl font-semibold">Internal Family Systems</h2>
+        <p class="leading-relaxed text-muted-foreground">
+          IFS, developed by Richard Schwartz, sees the mind as made of parts. Each part
+          has a role: some protect you, some carry old pain. Underneath them is a calm,
+          curious core, which IFS calls Self.
+        </p>
+        <p class="leading-relaxed text-muted-foreground">
+          Instead of fighting the parts that cause trouble, we listen to them. When
+          protective parts feel understood, they relax, and the hurt parts they guard can
+          finally be cared for.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          {
+            selfQualities.map((q) => (
+              <span class="rounded-full border px-3 py-1 text-xs text-muted-foreground">
+                {q}
+              </span>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+  </div>
+</Section>

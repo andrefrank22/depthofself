@@ -1,0 +1,68 @@
+---
+import SectionTitle from "@/components/shared/SectionTitle.astro"
+import Section from "@/components/shared/Section.astro"
+import { PlusIcon } from "lucide-react"
+
+const faqs = [
+  {
+    question: "Is the call really free?",
+    answer: "Yes. 30 minutes, no obligation. [[ASK ANDRE: confirm]]",
+  },
+  {
+    question: "Do you work online or in person?",
+    answer: "[[ASK ANDRE: online / in person in Barcelona / both]]",
+  },
+  { question: "What languages do you work in?", answer: "[[ASK ANDRE: languages]]" },
+  {
+    question: "How much are sessions?",
+    answer: "[[ASK ANDRE: price, length, cancellation policy]]",
+  },
+  { question: "How soon will you reply?", answer: "[[MADE UP: within 2 working days]]" },
+]
+---
+
+<Section id="faq" class="scroll-mt-15 border-t shadow-xs">
+  <div class="mx-auto flex w-full max-w-3xl flex-col gap-12">
+    <div class="text-center">
+      <SectionTitle>Frequently <em>asked questions</em></SectionTitle>
+    </div>
+    <div class="space-y-6">
+      {
+        faqs.map((faq) => (
+          <details name="faq" class="group border-b border-foreground/10 pb-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors group-open:text-primary hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
+              <span>{faq.question}</span>
+              <span class="shrink-0 transition-transform duration-300 group-open:rotate-45">
+                <PlusIcon className="size-5" />
+              </span>
+            </summary>
+            <div class="animate-in pt-4 text-foreground/80 duration-200 fade-in slide-in-from-top-2">
+              <p>{faq.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<style>
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
+  }
+</style>

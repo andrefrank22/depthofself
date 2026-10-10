@@ -1,0 +1,89 @@
+---
+import Eyebrow from "@/components/shared/Eyebrow.astro"
+import Section from "@/components/shared/Section.astro"
+
+const rings = [
+  { label: "The story", inset: "7%" },
+  { label: "Body & breath", inset: "18%" },
+  { label: "Parts", inset: "29%" },
+]
+---
+
+<Section class="pb-12">
+  <div class="grid min-h-[60svh] items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-16">
+    <div class="space-y-6">
+      <Eyebrow>The Approach</Eyebrow>
+      <h1
+        class="reveal font-heading text-4xl font-semibold text-balance [--i:1] md:text-5xl"
+      >
+        Two methods, one way of working
+      </h1>
+      <p class="reveal max-w-xl leading-relaxed text-foreground/80 [--i:2]">
+        I work with two methods: Hakomi and Internal Family Systems (IFS). Both use
+        mindfulness rather than analysis, and both treat protective patterns as something
+        to understand instead of remove. Together they let us work with what's happening
+        in your body and inner world right now, not only with the story of how you got
+        here.
+      </p>
+    </div>
+    <div class="relative overflow-hidden">
+      <div class="reveal inset-x-0 mx-auto aspect-square h-full w-auto [--i:1]">
+        {
+          rings.map((ring, i) => (
+            <>
+              <div
+                class="ring-in absolute rounded-full border border-foreground/30"
+                style={`inset:${ring.inset}; --delay:${400 + (rings.length - 1 - i) * 350}ms`}
+              />
+              <span
+                class="label-in absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background px-2 pt-1 text-[10px] font-medium tracking-widest text-muted-foreground uppercase shadow-sm"
+                style={`top:${ring.inset}; --delay:${1200 + (rings.length - 1 - i) * 350}ms`}
+              >
+                {ring.label}
+              </span>
+            </>
+          ))
+        }
+        <div
+          class="ring-in absolute inset-[39%] grid place-items-center rounded-full bg-primary/20 text-xs font-medium"
+          style="--delay:0ms"
+        >
+          SELF
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .ring-in {
+    animation: ring-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+  }
+  .label-in {
+    animation: label-in 0.6s ease-out var(--delay, 0ms) both;
+  }
+  @keyframes ring-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes label-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ring-in,
+    .label-in {
+      animation: none;
+    }
+  }
+</style>

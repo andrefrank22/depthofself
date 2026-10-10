@@ -1,0 +1,47 @@
+---
+import Section from "@/components/shared/Section.astro"
+import { buttonVariants } from "@/components/ui/button"
+import { ArrowRightIcon } from "lucide-react"
+---
+
+<Section>
+  <div class="rounded-xl border bg-muted/40 p-8 md:p-12">
+    <h2 class="font-heading text-xl font-semibold">Who this may not fit</h2>
+    <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+      This work isn't a substitute for emergency or psychiatric care. If you're in crisis,
+      or need a diagnosis or a medication review, I'll point you to someone qualified. I'm
+      also glad to work alongside a psychologist or psychiatrist you already see. [[ASK
+      ANDRE: confirm wording against his actual scope of practice]]
+    </p>
+    <div class="mt-8 grid gap-8 text-sm md:grid-cols-2">
+      <div>
+        <p class="pb-2 font-medium">Often a good fit</p>
+        <ul class="space-y-1 text-muted-foreground">
+          <li>– You understand your patterns but they keep running</li>
+          <li>– You want to go at your own pace</li>
+          <li>– [[MADE UP: another "good fit" line]]</li>
+        </ul>
+      </div>
+      <div>
+        <p class="pb-2 font-medium">Maybe not the right moment</p>
+        <ul class="space-y-1 text-muted-foreground">
+          <li>– You're in acute crisis</li>
+          <li>– You're looking for a diagnosis or medication</li>
+          <li>– [[ASK ANDRE: other situations he refers out]]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col items-center gap-4 pt-16 text-center">
+    <p class="font-heading text-xl">Curious how this would feel for you?</p>
+    <a
+      href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
+      class={`${buttonVariants({ variant: "default-outline", size: "lg" })} `}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Book a free call <ArrowRightIcon />
+    </a>
+  </div>
+</Section>
