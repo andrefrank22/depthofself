@@ -5,14 +5,16 @@ import { ArrowRightIcon } from "lucide-react"
 ---
 
 <Section>
-  <h2 class="pb-8 font-heading text-xl font-semibold">Outside the room</h2>
+  <h2 class="pb-8 font-heading text-2xl font-semibold">Outside the room</h2>
   <div class="grid gap-4 sm:grid-cols-3">
     {
-      [0, 1, 2].map((i) => (
-        <div style={`--d:${i * 100}ms`}>
-          <div class="grid aspect-square place-items-center rounded-xl border border-dashed p-4 text-center text-xs text-muted-foreground">
-            [[FILL: photo + one-line caption, e.g. where he walks, what he reads]]
-          </div>
+      [0, 1, 2].map(() => (
+        <div>
+          <img
+            src="https://placehold.co/400x450/"
+            class="rounded-2xl"
+            alt="Placeholder"
+          />
         </div>
       ))
     }
@@ -22,7 +24,7 @@ import { ArrowRightIcon } from "lucide-react"
     <p class="font-heading text-xl">If this resonates, let's talk.</p>
     <a
       href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
-      class={`${buttonVariants({ variant: "default-outline", size: "lg" })} reveal [--i:1]`}
+      class={`${buttonVariants({ variant: "default-outline", size: "lg" })}`}
       target="_blank"
       rel="noopener noreferrer"
     >

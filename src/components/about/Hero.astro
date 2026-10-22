@@ -1,8 +1,8 @@
 ---
 import Section from "@/components/shared/Section.astro"
 import Eyebrow from "@/components/shared/Eyebrow.astro"
-import { Image } from "astro:assets"
-import AndreFrank from "@/assets/andre-hero.jpeg"
+// import { Image } from "astro:assets"
+// import AndreFrank from "@/assets/andre-hero.jpeg"
 
 const facts = [
   { label: "Based in", value: "Barcelona, Spain" },
@@ -19,14 +19,19 @@ const facts = [
           class="absolute -right-4 -bottom-4 -z-1 h-full w-full rounded-2xl border border-foreground/35"
         >
         </div>
-        <Image
-          src={AndreFrank}
-          alt="Andre Frank"
-          width={800}
-          height={1000}
-          class="w-full rounded-2xl object-cover"
-          priority
+        <img
+          src="https://placehold.co/800x1000/"
+          class="relative w-full rounded-2xl shadow-[12px_12px_20px_-5px_rgba(0,0,0,0.15)]"
+          alt="Placeholder"
         />
+        <!-- <Image -->
+        <!--   src={AndreFrank} -->
+        <!--   alt="Andre Frank" -->
+        <!--   width={800} -->
+        <!--   height={1000} -->
+        <!--   class="w-full rounded-2xl object-cover shadow-[12px_12px_15px_-5px_rgba(0,0,0,0.25)]" -->
+        <!--   priority -->
+        <!-- /> -->
       </div>
     </div>
 
@@ -37,10 +42,10 @@ const facts = [
       </h1>
       <p class="reveal leading-relaxed text-muted-foreground [--i:2]">
         For years I looked for a method that could reach the places insight alone
-        couldn't. I understood my patterns and they kept running me. [[MADE UP: I was
-        working in a job that looked fine from the outside while carrying a lot I couldn't
-        name. A friend suggested a Hakomi session, and for the first time I felt something
-        move instead of just understanding it.]]
+        couldn't. I understood my patterns and they kept running me. I was working in a
+        job that looked fine from the outside while carrying a lot I couldn't name. A
+        friend suggested a Hakomi session, and for the first time I felt something move
+        instead of just understanding it.
       </p>
       <dl class="reveal grid gap-4 border-t pt-6 text-sm [--i:3] sm:grid-cols-3">
         {
