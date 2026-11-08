@@ -21,22 +21,28 @@ export const Menu = () => {
           <MenuIcon />
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end" className="w-54 p-2">
+        <DropdownMenuContent align="end" className="w-56 p-3">
           <DropdownMenuGroup>
-            <DropdownMenuLabel className="font-normal">Main</DropdownMenuLabel>
+            <DropdownMenuLabel>Main</DropdownMenuLabel>
             {mainLinks.map((item) => (
-              <DropdownMenuItem key={item.name} className={"justify-between"}>
-                {item.name} {<ChevronRightIcon />}
+              <DropdownMenuItem
+                key={item.name}
+                className={"justify-between py-2"}
+                render={<a href={item.href} />}
+              >
+                {item.name} {<ChevronRightIcon className="opacity-50" />}
               </DropdownMenuItem>
             ))}
           </DropdownMenuGroup>
 
           <DropdownMenuSeparator />
 
-          <div className="mt-1 flex items-center justify-between px-2 py-2">
-            <span className="text-xs font-medium text-muted-foreground">Theme</span>
-            <ModeToggle />
-          </div>
+          <DropdownMenuGroup className="pt-2">
+            <div className="flex items-center justify-between">
+              <DropdownMenuLabel>Theme</DropdownMenuLabel>
+              <ModeToggle />
+            </div>
+          </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
