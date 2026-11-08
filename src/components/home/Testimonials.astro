@@ -5,31 +5,61 @@ import SectionTitle from "@/components/shared/SectionTitle.astro"
 const testimonials = [
   {
     quote:
-      "I could finally feel what I'd been explaining for years. It was the first time something shifted.",
-    author: "Mark F. 34",
-  },
-  {
-    quote: "I never felt pushed. I set the pace, and that's why I trusted it.",
-    author: "Liana T. 41",
+      "Hakomi sessions with Andre have opened a window onto a whole new world to discover. He provided a safe environment where I could explore different parts of myself and the interactions among them. After some insights, laughter, and tears, I slowly started to see changes in my behavior and attitude toward my everyday life. I definitely recommend it!",
+    author: "Neus C",
   },
   {
     quote: "I came for the anxiety and left understanding where it came from.",
-    author: "Sam A. 29",
+    author: "Maria T",
+  },
+
+  {
+    quote:
+      "I was skeptical at first, but Andre has a way of making you feel completely at ease. It’s not just talking; it’s a felt experience. I’ve learned to listen to my body in a way I never knew was possible, and the constant tension in my shoulders has finally started to melt away.",
+    author: "David L",
+  },
+  {
+    quote:
+      "These sessions helped me connect the dots between my past experiences and my current reactions. It was gentle, profound work. I feel much more grounded and less reactive in my relationships now.",
+    author: "Sarah M",
+  },
+  {
+    quote:
+      "A truly unique approach to self-discovery. I appreciated the lack of judgment and the focus on curiosity rather than 'fixing' myself. I left every session feeling lighter and more whole.",
+    author: "Jordi P",
+  },
+  {
+    quote:
+      "If you are looking to understand yourself on a deeper level, this is the work to do. Andre guides you through the process with so much care and wisdom. I finally feel like I'm living from a place of choice rather than just automatic habits.",
+    author: "Elena R",
   },
 ]
 ---
 
-<Section class="bg-primary text-primary-foreground">
+<Section class="bg-chart-1">
   <div class="flex flex-col items-center gap-12">
     <SectionTitle>In their own <em>words</em></SectionTitle>
-    <div class="grid gap-6 md:grid-cols-3">
+    <div class="columns-1 items-start gap-6 sm:columns-2 md:columns-2 lg:columns-3">
       {
-        testimonials.map(({ quote, author }) => (
-          <div class="flex max-w-lg flex-col rounded-2xl border border-sidebar/10 bg-white/6 p-8 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-sidebar/30 hover:bg-white/10 hover:text-white hover:shadow-lg">
-            <p class="font-heading text-6xl leading-none text-white/40">❝</p>
-            <p class="mt-2 flex-1 font-heading text-lg leading-relaxed">{quote}</p>
-            <p class="mt-6 text-sm text-white/70 italic">{author}</p>
-          </div>
+        testimonials.map(({ quote, author }, i) => (
+          <figure
+            class:list={[
+              "mb-6 flex break-inside-avoid flex-col rounded-2xl border-l-4 border-primary/80 bg-background p-8 shadow-sm transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-lg dark:bg-accent",
+              i === 0 ? "md:col-span-3" : "md:col-span-2",
+            ]}
+          >
+            <div class="w-fit rotate-180">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-10 fill-primary/50">
+                <path d="M3 5h7v7l-3 7H4l3-7H3zM14 5h7v7l-3 7h-3l3-7h-4z" />
+              </svg>
+            </div>
+            <blockquote class="mt-2 font-heading text-lg leading-relaxed text-foreground">
+              {quote}
+            </blockquote>
+            <figcaption class="mt-6 text-sm font-medium text-foreground/70">
+              ~ {author}
+            </figcaption>
+          </figure>
         ))
       }
     </div>

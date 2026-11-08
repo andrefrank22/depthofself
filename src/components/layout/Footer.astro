@@ -3,6 +3,7 @@ import NavLink from "@/components/shared/NavLink.astro"
 import { Image } from "astro:assets"
 import DS_lockup from "@/assets/DepthofSelf_lockup.svg"
 import { linkGroups } from "@/data/links"
+import { ModeToggle } from "@/components/layout/ModeToggle"
 
 const currentYear = new Date().getFullYear()
 ---
@@ -46,12 +47,16 @@ const currentYear = new Date().getFullYear()
       </div>
     </div>
     <div
-      class="flex flex-col items-start justify-between gap-4 border-t pt-8 text-xs text-foreground/60 sm:flex-row sm:items-center"
+      class="flex flex-col justify-between gap-4 border-t pt-12 text-xs text-foreground/60 sm:flex-row sm:items-start"
     >
-      <p>© {currentYear} Depth of Self. All rights reserved.</p>
-      <div class="flex items-center gap-2">
-        <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
-        <span>Barcelona, Spain</span>
+      <p class="sm:self-center">© {currentYear} Depth of Self. All rights reserved.</p>
+
+      <div class="flex gap-6">
+        <div class="mr-auto flex items-center gap-2">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+          <span>Barcelona, Spain</span>
+        </div>
+        <ModeToggle client:load />
       </div>
     </div>
   </div>

@@ -6,6 +6,28 @@ import "@/styles/global.css"
 const { pageTitle, bare = false } = Astro.props
 ---
 
+<script is:inline>
+  const mq = matchMedia("(prefers-color-scheme: dark)")
+
+  const apply = () => {
+    const theme = localStorage.getItem("theme") ?? "light"
+    const dark = theme === "dark" || (theme === "system" && mq.matches)
+    document.documentElement.classList.toggle("dark", dark)
+    document.documentElement.dataset.themeChoice = theme // light | dark | system
+  }
+
+  apply()
+  mq.addEventListener("change", apply) // follow OS changes while in "system"
+
+  // event delegation, so any element with data-theme works as a toggle
+  document.addEventListener("click", (e) => {
+    const theme = e.target.closest?.("[data-theme]")?.dataset.theme
+    if (!theme) return
+    localStorage.setItem("theme", theme)
+    apply()
+  })
+</script>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />

@@ -11,7 +11,7 @@ import { ArrowRightIcon } from "lucide-react"
         id="contact-form"
         method="POST"
         action="/api/contact"
-        class="relative scroll-mt-40 space-y-5 rounded-2xl border bg-background/80 p-6 sm:p-8"
+        class="relative scroll-mt-40 space-y-5 rounded-2xl border bg-background/80 p-6 sm:p-8 dark:bg-secondary"
       >
         <div class="grid gap-5 sm:grid-cols-2">
           <div class="space-y-2">
@@ -22,7 +22,7 @@ import { ArrowRightIcon } from "lucide-react"
               type="text"
               required
               autocomplete="given-name"
-              class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+              class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 dark:bg-black/10"
             />
           </div>
           <div class="space-y-2">
@@ -33,7 +33,7 @@ import { ArrowRightIcon } from "lucide-react"
               type="email"
               required
               autocomplete="email"
-              class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+              class="w-full rounded-lg border bg-background px-4 py-3 text-sm transition outline-none focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 dark:bg-black/10"
             />
           </div>
         </div>
@@ -48,7 +48,7 @@ import { ArrowRightIcon } from "lucide-react"
             rows="5"
             required
             placeholder="Whatever feels right to share."
-            class="w-full resize-y rounded-lg border bg-background px-4 py-3 text-sm transition outline-none placeholder:text-muted-foreground/70 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10"
+            class="w-full resize-y rounded-lg border bg-background px-4 py-3 text-sm transition outline-none placeholder:text-muted-foreground/70 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 dark:bg-black/10"
           ></textarea>
         </div>
 
@@ -79,10 +79,7 @@ import { ArrowRightIcon } from "lucide-react"
           </span>
         </label>
 
-        <button
-          type="submit"
-          class={buttonVariants({ variant: "default-outline", size: "lg" })}
-        >
+        <button type="submit" class={buttonVariants({ variant: "outline", size: "lg" })}>
           Send message <ArrowRightIcon />
         </button>
       </form>

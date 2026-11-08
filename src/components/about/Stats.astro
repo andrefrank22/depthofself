@@ -8,13 +8,13 @@ const stats = [
 ]
 ---
 
-<Section class="border-y bg-primary !py-10 text-primary-foreground">
+<Section class="border-y bg-chart-1 !py-10">
   <div class="grid gap-6 text-center sm:grid-cols-3">
     {
-      stats.map((s, i) => (
-        <div style={`--d:${i * 100}ms`}>
+      stats.map((s) => (
+        <div>
           <p class="font-heading text-3xl font-semibold">{s.value}</p>
-          <p class="pt-1 text-xs tracking-widest text-primary-foreground/80 uppercase">
+          <p class="pt-1 text-xs tracking-widest text-foreground/60 uppercase">
             {s.label}
           </p>
         </div>

@@ -32,11 +32,11 @@ const rings = [
           rings.map((ring, i) => (
             <>
               <div
-                class="ring-in absolute rounded-full border border-foreground/30"
+                class="ring-in absolute rounded-full border border-foreground/28"
                 style={`inset:${ring.inset}; --delay:${400 + (rings.length - 1 - i) * 350}ms`}
               />
               <span
-                class="label-in absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background px-2 pt-1 text-[10px] font-medium tracking-widest text-muted-foreground uppercase shadow-sm"
+                class="label-in absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background px-2 pt-1 text-[10px] font-medium tracking-widest text-muted-foreground uppercase shadow-sm dark:bg-secondary"
                 style={`top:${ring.inset}; --delay:${1200 + (rings.length - 1 - i) * 350}ms`}
               >
                 {ring.label}
@@ -45,7 +45,7 @@ const rings = [
           ))
         }
         <div
-          class="ring-in absolute inset-[39%] grid place-items-center rounded-full bg-primary/20 text-xs font-medium"
+          class="ring-in absolute inset-[39%] grid place-items-center rounded-full bg-primary/20 text-xs font-medium dark:bg-primary/28"
           style="--delay:0ms"
         >
           SELF

@@ -8,12 +8,12 @@ const offers = [
     title: "Free Discovery Call",
     price: "Free",
     meta: ["30 min", "Online"],
-    text: "A short, no-obligation conversation to see whether we're a good fit.",
+    text: "A short, no-obligation conversation to see whether this work is a good fit for you.",
     link: "https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720",
     included: [
       "Space for questions and hesitations",
-      "A brief inner exploration of your parts",
-      "A clear idea of what this work is like",
+      "A brief, gentle exploration of your parts",
+      "A clear sense of what this work feels like",
     ],
     cta: "Book a free call",
     featured: true,
@@ -26,7 +26,8 @@ const offers = [
     link: "https://app.acuityscheduling.com/schedule/df303576/appointment/69518270/calendar/10887720",
     included: [
       "An integration of IFS and Hakomi",
-      "Emotional safety, clarity, softening",
+      "Emotional safety, clarity, and softening",
+      "Gentle, embodied exploration at your pace",
     ],
     cta: "Book this session",
   },
@@ -34,7 +35,7 @@ const offers = [
     title: "5-Session Series",
     price: "$650",
     meta: ["5 × 60 min", "In person or online"],
-    text: "Support for ongoing change, or for a period of transition or difficulty. Five sessions cost less than five single ones.",
+    text: "Ongoing support through change, transition, or a difficult season—at a lower per-session rate.",
     link: "https://app.acuityscheduling.com/schedule/df303576/appointment/76313956/calendar/10887720",
     included: [
       "More clarity and self-understanding",
@@ -59,7 +60,7 @@ const offers = [
               "flex max-w-lg flex-col rounded-2xl p-8",
               offer.featured
                 ? "border-3 border-sidebar/40 bg-primary text-primary-foreground shadow-xl"
-                : "border bg-background",
+                : "border bg-background dark:bg-secondary",
             ]}
           >
             <h3 class="font-heading text-2xl font-bold">{offer.title}</h3>

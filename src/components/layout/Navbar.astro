@@ -28,16 +28,18 @@ import { Menu } from "@/components/layout/Menu"
       <div class="hidden gap-6 md:inline-flex">
         {mainLinks.map((item) => <NavLink href={item.href}>{item.name}</NavLink>)}
       </div>
-      <a
-        href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
-        class={buttonVariants({ size: "lg" })}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Book a free call
-      </a>
-      <div class="block md:hidden">
-        <Menu client:load />
+      <div class="flex items-center gap-2">
+        <a
+          href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
+          class={buttonVariants({ size: "lg" })}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Book a free call
+        </a>
+        <div class="block md:hidden">
+          <Menu client:load />
+        </div>
       </div>
     </div>
   </div>
