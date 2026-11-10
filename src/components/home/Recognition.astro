@@ -10,10 +10,15 @@ const points = [
   "You're exhausted from holding it all together.",
   "You feel disconnected from yourself and can't say when that started.",
 ]
+
+const timelineScope = points.map((_, i) => `--p${i}`).join(", ")
 ---
 
 <Section class="border-y bg-chart-1/20">
-  <div class="grid border-foreground/10 md:grid-cols-[1fr_1fr] md:border-y">
+  <div
+    class="grid border-foreground/10 md:grid-cols-[1fr_1fr] md:border-y"
+    style={`timeline-scope: ${timelineScope}`}
+  >
     <div
       class="py-0 text-center md:sticky md:top-18 md:self-start md:px-12 md:py-30 md:text-left"
     >
@@ -21,12 +26,27 @@ const points = [
       <p class="mt-4 text-lg italic">
         You don't need to have it figured out to begin. All are welcome here.
       </p>
+
+      <div class="dots mt-8">
+        {
+          points.map((_, i) => (
+            <span class="dot-slot" style={`animation-timeline: --p${i}`}>
+              <span class="dot" />
+            </span>
+          ))
+        }
+      </div>
     </div>
+
     <ArrowDownIcon className="mx-auto mt-30 text-foreground/80 md:hidden" />
+
     <ul class="divide-y divide-foreground/10">
       {
-        points.map((point) => (
-          <li class="border-l-foreground/10 py-30 font-heading text-2xl leading-snug text-foreground/80 last:pb-0 md:border-l md:px-10 md:last:pb-30 lg:text-3xl">
+        points.map((point, i) => (
+          <li
+            class="point border-l-foreground/10 py-30 font-heading text-2xl leading-snug text-foreground last:pb-0 md:border-l md:px-10 md:last:pb-30 lg:text-3xl"
+            style={`view-timeline-name: --p${i}; view-timeline-inset: 50%`}
+          >
             {point}
           </li>
         ))
@@ -34,3 +54,77 @@ const points = [
     </ul>
   </div>
 </Section>
+
+<style>
+  .dots {
+    display: none;
+  }
+
+  @supports (animation-timeline: view()) and (timeline-scope: --x) {
+    @media (prefers-reduced-motion: no-preference) {
+      .point {
+        animation: focus linear both;
+        animation-timeline: view();
+      }
+
+      @keyframes focus {
+        0% {
+          opacity: 0;
+          filter: blur(6px);
+          color: var(--background);
+          transform: perspective(700px) rotateX(20deg) scale(0.85);
+        }
+        40%,
+        65% {
+          opacity: 1;
+          filter: blur(0);
+          color: var(--foreground);
+          transform: perspective(700px) rotateX(0deg) scale(1);
+        }
+        100% {
+          opacity: 0;
+          filter: blur(6px);
+          color: var(--background);
+          transform: perspective(700px) rotateX(-20deg) scale(0.85);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .dots {
+          display: flex;
+          gap: 0.5rem;
+        }
+      }
+
+      .dot-slot {
+        display: flex;
+        animation: flag linear;
+      }
+
+      @keyframes flag {
+        from,
+        to {
+          --on: 1;
+        }
+      }
+
+      .dot {
+        height: 0.375rem;
+        width: 0.375rem;
+        border-radius: 9999px;
+        background: currentColor;
+        opacity: 0.2;
+        transition:
+          width 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      @container style(--on: 1) {
+        .dot {
+          width: 1.5rem;
+          opacity: 0.8;
+        }
+      }
+    }
+  }
+</style>
