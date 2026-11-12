@@ -4,20 +4,28 @@ import SectionTitle from "@/components/shared/SectionTitle.astro"
 
 const steps = [
   {
-    title: "Arrive",
-    desc: "We start by talking about what brought you. Share as much or as little as you want. You never have to tell your whole story.",
+    title: "Begin",
+    short:
+      "We start by settling into mindfulness. I guide you in how to access it, and what it is and isn't.",
+    full: "We always begin, and strive to stay, in a state of mindfulness towards our present moment experience. I guide you on how to access this altered state of consciousness called mindfulness, and teach you what it is and what it is not.",
   },
   {
     title: "Go deeper",
-    desc: "I guide you to notice what's happening in your body and inner world, with curiosity instead of pressure.",
+    short:
+      "We notice what's happening in your body as a way into your inner world, instead of talking about the problem.",
+    full: "I guide you to notice what's happening in your body as a gateway to getting in touch with your inner world, with curiosity, compassion and loving presence at the forefront of the process for both client and practitioner. We avoid talking about ideas of our problems and instead seek to go deeper into our actual lived present experience and patterns.",
   },
   {
     title: "Make sense",
-    desc: "We meet the parts of you that are struggling: the anxious part, the protective part, the part that's hurting. We listen to each one, and nothing moves faster than you're ready for.",
+    short:
+      "We meet the parts of you that are struggling and listen to each one. Nothing moves faster than you're ready for.",
+    full: "We discover together the map maker: the unconscious holdings and wounded states shaping your present experience. We meet the parts of you that are struggling: the anxious part, the protective part, the part that's hurting. We listen to each one and trust the system's innate intelligence towards healing. Nothing moves faster than you're ready for.",
   },
   {
     title: "Integrate",
-    desc: "Each session ends with time to settle, and you take something practical into your week.",
+    short:
+      "Each session ends with time to settle. There's no set number of sessions; we trust your system to know when it's ready.",
+    full: "Each session ends with time to settle and some meaning-making or accounting for what we discovered and where we are in the process. This method has no set number of sessions or goals; for some, accessing parts carrying wounds takes longer than for others. We trust your system to know when it is ready and safe to process and heal the wounds you’ve been carrying.",
   },
 ]
 ---
@@ -29,24 +37,34 @@ const steps = [
         >What a session <br class="md:hidden" /> <em>feels like</em></SectionTitle
       >
     </div>
-    <ol class="grid gap-10 md:grid-cols-4">
+    <ol class="grid items-start gap-10 md:grid-cols-4">
       {
         steps.map((step, i) => (
           <li class="group relative border-t border-foreground/20 pt-6 hover:border-primary/60">
             <span class="absolute -top-[5.5px] left-0 size-2.5 rounded-full bg-chart-2 group-hover:bg-primary" />
-            <span class="font-heading text-5xl text-chart-1 italic transition-colors group-hover:text-primary">
+            <span class="font-heading text-5xl text-primary/50 italic transition-colors group-hover:text-primary">
               0{i + 1}
             </span>
             <h3 class="mt-3 font-heading text-xl font-bold">{step.title}</h3>
-            <p class="mt-2 text-foreground/80">{step.desc}</p>
+            <p class="mt-2 text-foreground/80">{step.short}</p>
+            <details class="group/d mt-3">
+              <summary class="cursor-pointer list-none text-sm text-primary [&::-webkit-details-marker]:hidden">
+                <span class="group-open/d:hidden">Read more +</span>
+                <span class="hidden group-open/d:inline">Show less −</span>
+              </summary>
+              <p class="mt-2 text-sm text-foreground/70">{step.full}</p>
+            </details>
           </li>
         ))
       }
     </ol>
-    <div class="mt-12 max-w-2xl text-center md:mt-0">
-      <p class="font-heading text-2xl text-foreground/60 italic">
-        "This is gentle work. You stay in control, you can pause or stop at any moment,
-        and you don't need to relive painful memories for it to work."
+    <div class="mt-12 max-w-3xl text-center md:mt-0">
+      <p class="font-heading text-xl text-foreground/60 italic">
+        "People are adept at using words to dissemble, but the body is far more direct in
+        communicating our inner states to those who are willing to listen."
+      </p>
+      <p class="mt-2 text-sm text-foreground/60">
+        - Rob Fisher, "Dancing with the Unconscious"
       </p>
     </div>
   </div>
