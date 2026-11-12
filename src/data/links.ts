@@ -11,14 +11,13 @@ export const linkGroups = [
     items: [
       { name: "Instagram", href: "http://instagram.com" },
       { name: "LinkedIn", href: "http://linkedin.com" },
-      { name: "X", href: "http://x.com" },
     ],
   },
   {
     title: "Legal",
     items: [
-      { name: "Privacy Policy", href: "/privacy" },
-      { name: "Terms of Service", href: "/terms" },
+      { name: "Privacy Policy", href: "/privacy-policy" },
+      { name: "Legal Notice", href: "/legal-notice" },
     ],
   },
 ]
