@@ -9,8 +9,11 @@ export const linkGroups = [
   {
     title: "Social",
     items: [
-      { name: "Instagram", href: "http://instagram.com" },
-      { name: "LinkedIn", href: "http://linkedin.com" },
+      {
+        name: "Instagram",
+        href: "https://www.instagram.com/ifs_and_hakomi_therapy",
+      },
+      { name: "LinkedIn", href: "https://www.linkedin.com" },
     ],
   },
   {
