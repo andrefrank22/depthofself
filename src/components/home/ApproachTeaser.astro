@@ -1,4 +1,6 @@
 ---
+// This needs review for the intro and then /approach, the whole thing needs review
+
 import Section from "@/components/shared/Section.astro"
 import SectionTitle from "@/components/shared/SectionTitle.astro"
 import CtaLink from "@/components/shared/CtaLink.astro"
@@ -6,25 +8,29 @@ import CtaLink from "@/components/shared/CtaLink.astro"
 
 <Section>
   <div class="grid gap-6 md:grid-cols-[4fr_5fr] md:gap-8">
-    <div class="flex flex-col justify-center border-r-foreground/10 md:border-r md:pr-8">
+    <div
+      class="flex flex-col justify-center border-r-foreground/10 md:space-y-6 md:border-r md:pr-8"
+    >
       <SectionTitle>Two methods, <em>one root</em></SectionTitle>
       <div class="hidden md:block">
         <CtaLink href={"/approach"}>How the work works</CtaLink>
       </div>
     </div>
-    <div class="max-w-prose space-y-4 text-lg">
-      <p>
-        I work with Hakomi and Internal Family Systems (IFS). Hakomi is a body-based,
-        mindfulness-centred way of exploring the beliefs and patterns that quietly
-        organise your life. IFS understands the mind as a family of parts, each with its
-        own role, and helps them work together again.
-      </p>
-      <p>
-        Together they take us past explaining your patterns and into experiencing them
-        directly, which is where they can actually change. Insight helps. This is how it
-        reaches the body.
-      </p>
-      <div class="mt-6 block md:hidden">
+    <div class="max-w-prose space-y-6 text-lg">
+      <div class="md:mb-0">
+        <p class="pb-4">
+          I work with Hakomi and Internal Family Systems (IFS). Hakomi is a body-based,
+          mindfulness-centred way of exploring the beliefs and patterns that quietly
+          organise your life. IFS understands the mind as a family of parts, each with its
+          own role, and helps them work together again.
+        </p>
+        <p>
+          Together they take us past explaining your patterns and into experiencing them
+          directly, which is where they can actually change. Insight helps. This is how it
+          reaches the body.
+        </p>
+      </div>
+      <div class="block md:hidden">
         <CtaLink href={"/approach"}>How the work works</CtaLink>
       </div>
     </div>

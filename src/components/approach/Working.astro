@@ -23,7 +23,7 @@ const flow = [
 ]
 ---
 
-<Section class="bg-muted/40">
+<Section class="border-y bg-chart-1/20">
   <div class="space-y-3">
     <h2 class="font-heading text-xl font-semibold">How they work together</h2>
     <p class="max-w-2xl leading-relaxed text-muted-foreground">
@@ -35,12 +35,11 @@ const flow = [
   </div>
 
   <ol class="relative mt-12 grid gap-10 md:grid-cols-3">
-    connecting line (desktop only)
     <div class="absolute top-5 right-0 left-0 hidden h-px bg-border md:block"></div>
     {
       flow.map((s, i) => (
         <li class="relative" style={`--d:${i * 120}ms`}>
-          <span class="relative z-10 grid size-10 place-items-center rounded-full border bg-background text-xs">
+          <span class="relative z-1 grid size-10 place-items-center rounded-full border bg-background font-heading text-sm font-medium">
             {s.n}
           </span>
           <h3 class="pt-4 font-medium">

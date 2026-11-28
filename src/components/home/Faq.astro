@@ -2,28 +2,17 @@
 import Section from "@/components/shared/Section.astro"
 import SectionTitle from "@/components/shared/SectionTitle.astro"
 import { PlusIcon } from "lucide-react"
+import CtaLink from "@/components/shared/CtaLink.astro"
+import { faqs } from "@/data/faq"
 
-const faqs = [
-  {
-    question: "Do you take insurance?",
-    answer: "No, I do not take insurance, but I can provide bills.",
-  },
-  {
-    question: "Are sessions held online or in person?",
-    answer:
-      "I offer in-person sessions, as well as online sessions held via standard Zoom (please note, this is not a HIPAA-compliant telehealth platform).",
-  },
-  {
-    question: "How is this different from traditional talk therapy?",
-    answer:
-      "While traditional talk therapy often engages only the cognitive mind (top-down), somatic methods like Hakomi and IFS include your body's present-moment experience (bottom-up). We don't just talk about your past; we study how your history lives in your physical sensations, posture, and nervous system right now.",
-  },
-  {
-    question: "What should I expect in a consultation?",
-    answer:
-      "The 30-minute consultation is a low-pressure space for us to meet. You can share a bit about what brings you in, I will explain more about how I work, and we can sense if our energies are a good fit for this deep work. There is no obligation to book a full session afterward.",
-  },
+const featuredFaqIds = [
+  "what-to-expect",
+  "session-cost",
+  "different-from-talk-therapy",
+  "insurance",
 ]
+
+const homeFaqs = featuredFaqIds.map((id) => faqs.find((faq) => faq.id === id))
 ---
 
 <Section>
@@ -33,20 +22,23 @@ const faqs = [
     </div>
     <div class="space-y-6">
       {
-        faqs.map((faq) => (
+        homeFaqs.map((faq) => (
           <details name="faq" class="group border-b border-foreground/10 pb-6">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors group-open:text-primary hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
-              <span>{faq.question}</span>
+              <span>{faq?.question}</span>
               <span class="shrink-0 transition-transform duration-300 group-open:rotate-45">
                 <PlusIcon />
               </span>
             </summary>
             <div class="animate-in pt-4 text-foreground/80 duration-200 fade-in slide-in-from-top-2">
-              <p>{faq.answer}</p>
+              <p>{faq?.answer}</p>
             </div>
           </details>
         ))
       }
+    </div>
+    <div class="margin-0 self-center">
+      <CtaLink href="/faq">See all FAQs</CtaLink>
     </div>
   </div>
 </Section>
