@@ -3,17 +3,24 @@ import Section from "@/components/shared/Section.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { ArrowRightIcon } from "lucide-react"
 import Separator from "@/components/shared/Separator.astro"
+
+import { Image } from "astro:assets"
+import Out1 from "@/assets/outside1.jpg"
+import Out2 from "@/assets/outside3.jpg"
+import Out3 from "@/assets/outside2.jpg"
+
+const images = [Out1, Out2, Out3]
 ---
 
 <Section>
   <h2 class="pb-8 font-heading text-2xl font-semibold">Outside the room</h2>
   <div class="mb-14 grid gap-4 sm:grid-cols-3">
     {
-      [0, 1, 2].map(() => (
+      images.map((img) => (
         <div>
-          <img
-            src="https://placehold.co/400x450/"
-            class="rounded-2xl"
+          <Image
+            src={img}
+            class="h-100 w-100 rounded-2xl object-cover shadow-md"
             alt="Placeholder"
           />
         </div>

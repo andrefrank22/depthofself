@@ -1,31 +1,36 @@
 ---
 import Section from "@/components/shared/Section.astro"
+import { Image } from "astro:assets"
+import Path1 from "@/assets/path1.jpeg"
+import Path2 from "@/assets/path2.jpeg"
 
 const career = [
   {
-    years: "2018",
-    title: "First Hakomi session",
+    years: "2018-2020",
+    title: "IFS training",
     place: "Barcelona",
-    note: "My first somatic therapy session. Simply noticing a subtle tension in my chest unlocked years of unexpressed grief—the first time something actually shifted.",
+    note: "trained as emotional hygiene coach with Tim Westfeldt, institute of emotional Hygiene, where I was first instructed in childhood development thoery, non verbal communication, healthy boundary setting and more.",
+    image: Path1,
   },
   {
     years: "2019 - 2022",
     title: "Hakomi training",
     place: "Hakomi Institute of Mallorca",
     note: "Completed the comprehensive hybrid training program in mindful somatic psychotherapy.",
+    image: Path2,
   },
-  {
-    years: "2022 - 2023",
-    title: "IFS training",
-    place: "Instituto IFS Barcelona",
-    note: "Achieved Level 1 and 2 certifications in Internal Family Systems to help clients map and harmonize their internal parts.",
-  },
-  {
-    years: "2024 - Present",
-    title: "Depth of Self",
-    place: "Barcelona",
-    note: "Opened my private somatic therapy practice, integrating Hakomi and IFS to support clients in grounded, body-centered healing.",
-  },
+  // {
+  //   years: "2022 - 2023",
+  //   title: "IFS training",
+  //   place: "Instituto IFS Barcelona",
+  //   note: "Achieved Level 1 and 2 certifications in Internal Family Systems to help clients map and harmonize their internal parts.",
+  // },
+  // {
+  //   years: "2024 - Present",
+  //   title: "Depth of Self",
+  //   place: "Barcelona",
+  //   note: "Opened my private somatic therapy practice, integrating Hakomi and IFS to support clients in grounded, body-centered healing.",
+  // },
 ]
 ---
 
@@ -38,11 +43,19 @@ const career = [
           <span class="absolute -left-[42px] size-5 rounded-full border-3 border-chart-2 bg-muted" />
           <div class="flex flex-col gap-5 md:flex-row">
             <div class="">
-              <img
-                src="https://placehold.co/200x250/"
-                class="rounded-xl"
-                alt="Placeholder"
-              />
+              {c.image ? (
+                <Image
+                  src={c.image}
+                  alt=""
+                  class="h-80 w-60 rounded-2xl object-cover object-[center_20%] shadow-md"
+                />
+              ) : (
+                <img
+                  src="https://placehold.co/200x250/"
+                  class="rounded-xl"
+                  alt="Placeholder"
+                />
+              )}
             </div>
             <div class="flex flex-col justify-center">
               <p class="text-xs text-muted-foreground uppercase">{c.years}</p>
