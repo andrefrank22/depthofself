@@ -4,7 +4,7 @@ export const faqs = [
     id: "different-from-talk-therapy",
     category: "The Approach",
     question: "How is this different from traditional talk therapy?",
-    answer: `While traditional talk therapy often engages only the cognitive mind (top-down),
+    answer: `While talking about issues often engages only the cognitive mind (top-down),
       somatic methods like Hakomi and IFS include your body's present-moment experience
       (bottom-up). We don't just talk about your past; we study how your history lives
       in your physical sensations, posture, and nervous system right now.`,
