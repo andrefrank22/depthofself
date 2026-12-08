@@ -1,71 +1,121 @@
 ---
 import Section from "@/components/shared/Section.astro"
+import CtaLink from "@/components/shared/CtaLink.astro"
+import { ArrowRight } from "lucide-react"
 import { Image } from "astro:assets"
-import Path1 from "@/assets/path1.jpeg"
-import Path2 from "@/assets/path2.jpeg"
+import Path1 from "@/assets/Path1.jpeg"
+import Path2 from "@/assets/Path2.jpeg"
+import Path3 from "@/assets/Path3.jpeg"
+import Path4 from "@/assets/Path4.jpeg"
+import Path5 from "@/assets/Path5.jpeg"
+import { buttonVariants } from "@/components/ui/button"
+import { ArrowRightIcon } from "lucide-react"
+import Separator from "@/components/shared/Separator.astro"
 
 const career = [
   {
-    years: "2018-2020",
-    title: "IFS training",
-    place: "Barcelona",
-    note: "trained as emotional hygiene coach with Tim Westfeldt, institute of emotional Hygiene, where I was first instructed in childhood development thoery, non verbal communication, healthy boundary setting and more.",
+    years: "2018-2021",
+    title: "Yoga Acharya",
+    place: "Sivananda Advaita Vedanta Lineage",
     image: Path1,
+    link: "",
+    note: `Description`,
   },
   {
-    years: "2019 - 2022",
-    title: "Hakomi training",
-    place: "Hakomi Institute of Mallorca",
-    note: "Completed the comprehensive hybrid training program in mindful somatic psychotherapy.",
+    years: "2019-2021",
+    title: "Ayurvedic Medicine Studies",
+    place: "AYU Academy and California College of Ayurveda",
     image: Path2,
+    link: "",
+    note: `Description`,
   },
-  // {
-  //   years: "2022 - 2023",
-  //   title: "IFS training",
-  //   place: "Instituto IFS Barcelona",
-  //   note: "Achieved Level 1 and 2 certifications in Internal Family Systems to help clients map and harmonize their internal parts.",
-  // },
-  // {
-  //   years: "2024 - Present",
-  //   title: "Depth of Self",
-  //   place: "Barcelona",
-  //   note: "Opened my private somatic therapy practice, integrating Hakomi and IFS to support clients in grounded, body-centered healing.",
-  // },
+  {
+    years: "2022",
+    title: "Emotional Hygiene Coaching",
+    place: "Institute of Emotional Hygiene",
+    image: Path3,
+    link: "",
+    note: `Trained as an emotional hygiene coach with Tim Westfeldt. This foundational
+    training focused on childhood development theory, non-verbal communication,
+    healthy boundary setting, and holding compassionate space for emotional processing.`,
+  },
+  {
+    years: "2024",
+    title: "IFS Training",
+    place: "Barcelona",
+    image: Path4,
+    link: "/IFS-course.pdf",
+    note: `Completed foundational training in Internal Family Systems (IFS). This
+    evidence-based model provides a framework for understanding how the mind is
+    naturally divided into multiple sub-personalities or 'parts,' allowing for deep
+    internal healing and self-leadership.`,
+  },
+  {
+    years: "2023-2026",
+    title: "Hakomi Training",
+    place: "Hakomi Institute of Mallorca",
+    image: Path5,
+    link: "/Hakomi-training.pdf",
+    note: `Currently completing a multi-year comprehensive training program in Hakomi, a
+    mindfulness-centered somatic psychotherapy. This deep-dive focuses on present-moment
+    body awareness, non-violence, and compassionate inquiry to access core material
+    held in the nervous system.`,
+  },
 ]
 ---
 
 <Section class="border-t">
   <h2 class="mb-12 font-heading text-2xl font-semibold">The path here</h2>
-  <ol class="relative ml-2 space-y-12 border-l border-foreground/10 pl-8">
+  <ol class="relative mb-24 ml-2 space-y-12 border-l border-foreground/10 pl-8">
     {
       career.map((c) => (
         <li class="relative">
           <span class="absolute -left-[42px] size-5 rounded-full border-3 border-chart-2 bg-muted" />
-          <div class="flex flex-col gap-5 md:flex-row">
+          <div class="grid gap-8 md:grid-cols-[3fr_5fr]">
             <div class="">
-              {c.image ? (
-                <Image
-                  src={c.image}
-                  alt=""
-                  class="h-80 w-60 rounded-2xl object-cover object-[center_20%] shadow-md"
-                />
-              ) : (
-                <img
-                  src="https://placehold.co/200x250/"
-                  class="rounded-xl"
-                  alt="Placeholder"
-                />
-              )}
+              <Image
+                src={c.image}
+                alt="Andre Frank Path"
+                class="h-80 rounded-2xl object-cover object-[center_20%] shadow-md"
+              />
             </div>
             <div class="flex flex-col justify-center">
               <p class="text-xs text-muted-foreground uppercase">{c.years}</p>
-              <h3 class="pt-1 text-xl font-medium">{c.title}</h3>
+              <h3 class="pt-1 text-2xl font-medium">{c.title}</h3>
               <p class="text-sm text-muted-foreground">{c.place}</p>
-              <p class="max-w-xl pt-2 leading-relaxed text-muted-foreground">{c.note}</p>
+              <p class="mt-2 rounded-lg border-l-5 border-foreground/40 bg-chart-2/5 p-4 leading-relaxed text-muted-foreground">
+                {c.note}
+              </p>
+              <span class="mt-6">
+                {c.link && (
+                  <a
+                    href={c.link}
+                    class="flex items-center gap-2 font-medium text-foreground/90 hover:text-primary hover:underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View certificate <ArrowRight size={16} />
+                  </a>
+                )}
+              </span>
             </div>
           </div>
         </li>
       ))
     }
   </ol>
+
+  <Separator />
+
+  <div class="mt-12 flex flex-col items-center gap-4 text-center">
+    <p class="font-heading text-xl">If this resonates, let's talk.</p>
+    <a
+      href="https://app.acuityscheduling.com/schedule/df303576/appointment/69515002/calendar/10887720"
+      class={buttonVariants({ variant: "outline", size: "lg" })}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Book a free call <ArrowRightIcon />
+    </a>
+  </div>
 </Section>

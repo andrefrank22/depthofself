@@ -1,8 +1,8 @@
 ---
 import Section from "@/components/shared/Section.astro"
 import Eyebrow from "@/components/shared/Eyebrow.astro"
-// import { Image } from "astro:assets"
-// import AndreFrank from "@/assets/andre-hero.jpeg"
+import AndreAbout from "@/assets/AndreAbout.jpg"
+import { Image } from "astro:assets"
 
 const facts = [
   { label: "Based in", value: "Barcelona, Spain" },
@@ -19,19 +19,14 @@ const facts = [
           class="absolute -right-4 -bottom-4 -z-1 size-full rounded-2xl border border-foreground/28"
         >
         </div>
-        <img
-          src="https://placehold.co/800x1000/"
-          class="relative w-full rounded-2xl"
-          alt="Placeholder"
+        <Image
+          src={AndreAbout}
+          alt="Andre Frank"
+          width={800}
+          height={1000}
+          class="rounded-2xl shadow-md"
+          priority
         />
-        <!-- <Image -->
-        <!--   src={AndreFrank} -->
-        <!--   alt="Andre Frank" -->
-        <!--   width={800} -->
-        <!--   height={1000} -->
-        <!--   class="w-full rounded-2xl object-cover" -->
-        <!--   priority -->
-        <!-- /> -->
       </div>
     </div>
 

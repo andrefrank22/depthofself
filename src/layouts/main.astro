@@ -32,7 +32,18 @@ const { pageTitle, bare = false } = Astro.props
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="icon"
+      href="/fav-dark.png"
+      type="image/png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      href="/fav-light.png"
+      type="image/png"
+      media="(prefers-color-scheme: dark)"
+    />
     <title>{pageTitle}</title>
   </head>
   <body class="bg-accent">
