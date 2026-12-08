@@ -17,7 +17,9 @@ export const Menu = () => {
   return (
     <div className="grid gap-6">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" size="icon-lg" />}>
+        <DropdownMenuTrigger
+          render={<Button variant="outline" size="icon-lg" aria-label="Open main menu" />}
+        >
           <MenuIcon />
         </DropdownMenuTrigger>
 

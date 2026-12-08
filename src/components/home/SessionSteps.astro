@@ -41,16 +41,16 @@ const steps = [
       {
         steps.map((step, i) => (
           <li class="group relative border-t border-foreground/20 pt-6 hover:border-primary/60">
-            <span class="absolute -top-[5.5px] left-0 size-2.5 rounded-full bg-chart-2 group-hover:bg-primary" />
-            <span class="font-heading text-5xl text-primary/50 italic transition-colors group-hover:text-primary">
+            <span class="absolute -top-[5.5px] left-0 size-2.5 rounded-full bg-chart-2/85 group-hover:bg-primary" />
+            <span class="font-heading text-5xl text-chart-2/85 italic transition-colors group-hover:text-primary">
               0{i + 1}
             </span>
             <h3 class="mt-3 font-heading text-xl font-bold">{step.title}</h3>
             <p class="mt-2 text-foreground/80">{step.short}</p>
             <details class="group/d mt-3">
               <summary class="cursor-pointer list-none text-sm text-primary [&::-webkit-details-marker]:hidden">
-                <span class="group-open/d:hidden">Read more +</span>
-                <span class="hidden group-open/d:inline">Show less −</span>
+                <span class="font-medium group-open/d:hidden">Read more +</span>
+                <span class="hidden font-medium group-open/d:inline">Show less −</span>
               </summary>
               <p class="mt-2 text-sm text-foreground/70">{step.full}</p>
             </details>
