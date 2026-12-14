@@ -1,11 +1,11 @@
 ---
-// Why is not showing the layout title?
-
 import Layout from "@/layouts/main.astro"
 import Section from "@/components/shared/Section.astro"
 import SectionTitle from "@/components/shared/SectionTitle.astro"
 import { PlusIcon } from "lucide-react"
 import { faqs } from "@/data/faq"
+
+const grouped = Object.groupBy(faqs, ({ category }) => category)
 ---
 
 <Layout
@@ -17,20 +17,32 @@ import { faqs } from "@/data/faq"
       <div class="text-center">
         <SectionTitle>Frequently <em>asked questions</em></SectionTitle>
       </div>
-      <div class="space-y-6">
+      <div class="space-y-14">
         {
-          faqs.map((faq) => (
-            <details name="faq" class="group border-b border-foreground/10 pb-6">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors group-open:text-primary hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
-                <span>{faq.question}</span>
-                <span class="shrink-0 transition-transform duration-300 group-open:rotate-45">
-                  <PlusIcon />
-                </span>
-              </summary>
-              <div class="animate-in pt-4 text-foreground/80 duration-200 fade-in slide-in-from-top-2">
-                <p>{faq.answer}</p>
+          Object.entries(grouped).map(([cat, items]) => (
+            <div>
+              <h2 class="relative mb-8 flex font-heading text-xl font-bold text-chart-2">
+                {cat}:
+              </h2>
+              <div class="space-y-6">
+                {items?.map((faq) => (
+                  <details
+                    name="faq"
+                    class="group border-b border-foreground/10 pb-6 last:border-0"
+                  >
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors group-open:text-primary hover:text-primary md:text-xl [&::-webkit-details-marker]:hidden">
+                      <span>{faq.question}</span>
+                      <span class="shrink-0 transition-transform duration-300 group-open:rotate-45">
+                        <PlusIcon />
+                      </span>
+                    </summary>
+                    <div class="animate-in pt-4 text-foreground/80 duration-200 fade-in slide-in-from-top-2">
+                      <p>{faq.answer}</p>
+                    </div>
+                  </details>
+                ))}
               </div>
-            </details>
+            </div>
           ))
         }
       </div>
