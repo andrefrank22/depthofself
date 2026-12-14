@@ -1,6 +1,5 @@
 ---
 import Section from "@/components/shared/Section.astro"
-import CtaLink from "@/components/shared/CtaLink.astro"
 import { ArrowRight } from "lucide-react"
 import { Image } from "astro:assets"
 import Path1 from "@/assets/Path1.jpeg"
@@ -56,15 +55,15 @@ const career = [
     place: "Hakomi Institute of Mallorca",
     image: Path5,
     link: "/Hakomi-training.pdf",
-    note: `Currently completing a multi-year comprehensive training program in Hakomi, a
-    mindfulness-centered somatic psychotherapy. This deep-dive focuses on present-moment
-    body awareness, non-violence, and compassionate inquiry to access core material
-    held in the nervous system.`,
+    note: `Completed a four-year comprehensive professional training program in
+    Hakomi, a mindfulness-centered somatic psychotherapy. This deep-dive focused on
+    present-moment body awareness, non-violence, and compassionate inquiry to access
+    core material held in the nervous system.`,
   },
 ]
 ---
 
-<Section class="border-t">
+<Section class="border-y bg-chart-1/20">
   <h2 class="mb-12 font-heading text-2xl font-semibold">The path here</h2>
   <ol class="relative mb-24 ml-2 space-y-12 border-l border-foreground/10 pl-8">
     {
