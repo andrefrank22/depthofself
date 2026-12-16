@@ -1,6 +1,7 @@
 ---
 import Navbar from "../components/layout/Navbar.astro"
 import Footer from "../components/layout/Footer.astro"
+import { Font } from "astro:assets"
 import "@/styles/global.css"
 
 interface Props {
@@ -29,6 +30,9 @@ const { pageTitle, description, bare, noindex } = Astro.props
       type="image/png"
       media="(prefers-color-scheme: dark)"
     />
+    <Font cssVariable="--font-dm-sans" preload />
+    <Font cssVariable="--font-noto-serif" preload />
+
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
